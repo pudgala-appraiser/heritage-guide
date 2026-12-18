@@ -176,7 +176,7 @@ body.heritage {
 .display-cat strong { font-family: var(--serif); font-weight: 300; font-size: 44px; line-height: 1; letter-spacing: -.02em; color: var(--ink); }
 .display-label { flex: 1 1 100%; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.4; letter-spacing: -.01em; color: var(--ink); word-break: keep-all; }
 /* 표지(언어 고르기 화면)로 돌아가기 — 다음 여행객 응대 시작용 */
-.home-btn { margin-left: auto; }
+.home-btn { margin-left: auto; min-height: 44px; padding: 10px 0 10px 12px; }   /* 누르는 자리 44px */
 
 /* 조작부 — 멘트 바로 위 한 줄. 멘트 길이와 상관없이 고른 직후 손이 닿는 자리 */
 .audio-controls { display: flex; gap: 8px; margin-bottom: 18px; flex-shrink: 0; }
@@ -211,6 +211,10 @@ body.heritage {
 /* 멘트 이동 */
 .msg-nav { display: flex; gap: 8px; flex-shrink: 0; }
 .msg-nav .h-btn { flex: 1 1 0; padding: 10px 12px; white-space: nowrap; }
+/* 다음 단추 — 넘어갈 멘트의 번호·이름·사용 조건을 미리 보여 준다 (이름이 길면 줄을 바꾼다) */
+.msg-nav #nextBtn { flex: 2 1 0; white-space: normal; text-align: left; word-break: keep-all; }
+#nextBtn .h-tag { border-color: currentColor; color: inherit; }
+#nextBtn .h-tag[hidden], .show-tag[hidden] { display: none; }
 #nextNum { font-weight: 700; }
 #toListBtn { display: none; }   /* PC는 목록이 옆에 있으므로 휴대폰에서만 */
 
@@ -224,6 +228,8 @@ html.show-open, html.show-open body { overflow: hidden; }
   background: var(--plane); color: var(--on-plane); font-size: 14px;
 }
 .show-top strong { font-family: var(--serif); font-weight: 300; font-size: 40px; line-height: 1.05; letter-spacing: -.02em; }
+/* 사용 조건 — 위원이 전체화면에서도 '특사경 한정'을 놓치지 않게 번호 옆에 둔다 */
+.show-top .show-tag { margin-left: 0; margin-right: auto; border: 2px solid currentColor; color: inherit; font-weight: 700; }
 .show-voice { display: none; font-weight: 500; word-break: keep-all; }
 .show-voice.show { display: inline; }
 .show-stage { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; }
@@ -248,7 +254,13 @@ html.show-open, html.show-open body { overflow: hidden; }
 .show-bar .h-btn { flex: 0 0 auto; min-width: 48px; min-height: 48px; padding: 12px 14px; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 6px; }
 .show-bar #showPlayBtn { flex: 1 1 auto; min-width: 0; }
 #showNextNum { font-weight: 700; }
-@media (max-width: 340px) { .show-bar #showPlayBtn .audio-icon { display: none; } }
+/* 좁은 화면 — 단추 네 개가 한 줄에 들어가도록 여백을 줄이고, 재생 단추 글자는 줄을 바꿀 수 있게 한다 */
+@media (max-width: 380px) {
+  .show-bar { gap: 6px; padding-left: max(10px, var(--safe-l)); padding-right: max(10px, var(--safe-r)); }
+  .show-bar .h-btn { padding: 12px 10px; }
+  .show-bar #showPlayBtn { white-space: normal; line-height: 1.2; }
+  .show-bar #showPlayBtn .audio-icon { display: none; }
+}
 .show-bar .h-dots { display: none; }
 .show-bar .playing .h-dots { display: inline-flex; }
 
@@ -354,14 +366,14 @@ html.show-open, html.show-open body { overflow: hidden; }
   </header>
   <div class="lang-bar">
     <div class="h-modes" id="langToggle" role="group" aria-label="언어 선택 · Language">
-      <button class="h-mode lang-btn on" data-lang="en" aria-pressed="true">EN</button>
-      <button class="h-mode lang-btn" data-lang="ja" aria-pressed="false">日</button>
-      <button class="h-mode lang-btn" data-lang="zh" aria-pressed="false">简</button>
-      <button class="h-mode lang-btn" data-lang="zhTW" aria-pressed="false">繁</button>
-      <button class="h-mode lang-btn" data-lang="de" aria-pressed="false">DE</button>
-      <button class="h-mode lang-btn" data-lang="fr" aria-pressed="false">FR</button>
-      <button class="h-mode lang-btn" data-lang="es" aria-pressed="false">ES</button>
-      <button class="h-mode lang-btn" data-lang="pt" aria-pressed="false">PT</button>
+      <button class="h-mode lang-btn on" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <button class="h-mode lang-btn" data-lang="ja" lang="ja" aria-label="日本語" aria-pressed="false">日</button>
+      <button class="h-mode lang-btn" data-lang="zh" lang="zh-CN" aria-label="简体中文" aria-pressed="false">简</button>
+      <button class="h-mode lang-btn" data-lang="zhTW" lang="zh-TW" aria-label="繁體中文" aria-pressed="false">繁</button>
+      <button class="h-mode lang-btn" data-lang="de" lang="de" aria-label="Deutsch" aria-pressed="false">DE</button>
+      <button class="h-mode lang-btn" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+      <button class="h-mode lang-btn" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+      <button class="h-mode lang-btn" data-lang="pt" lang="pt-BR" aria-label="Português" aria-pressed="false">PT</button>
     </div>
   </div>
 </div>
@@ -396,7 +408,7 @@ html.show-open, html.show-open body { overflow: hidden; }
         </button>
       </div>
       <div class="voice-notice" id="voiceNotice" role="status">
-        <strong>음성 미지원:</strong> <span id="voiceNoticeText"></span>
+        <strong id="voiceNoticeHead">음성 미지원:</strong> <span id="voiceNoticeText"></span>
       </div>
       <div class="display-scroll" id="displayScroll" tabindex="0">
         <div class="display-foreign" id="foreignText" data-lang="en" lang="en-US" aria-live="polite" aria-atomic="true"></div>
@@ -408,7 +420,7 @@ html.show-open, html.show-open body { overflow: hidden; }
       <!-- 멘트 이동 — 휴대폰에서 목록까지 오르내리지 않고 다음 멘트로 넘기기 -->
       <div class="msg-nav">
         <button class="h-btn h-btn--ghost" id="toListBtn" type="button">‹ 목록으로</button>
-        <button class="h-btn h-btn--ghost" id="nextBtn" type="button">다음 멘트 <span id="nextNum"></span> ›</button>
+        <button class="h-btn h-btn--ghost" id="nextBtn" type="button">다음 <span id="nextNum"></span> <span id="nextLabel"></span><span class="h-tag" id="nextTag" hidden></span> ›</button>
       </div>
     </div>
   </section>
@@ -420,7 +432,7 @@ html.show-open, html.show-open body { overflow: hidden; }
   <div>
     <strong>국가유산청 문화유산감정관실</strong> · 감정 현장 다국어 안내 도구<br>
     근거: 문화유산의 보존 및 활용에 관한 법률 제60조·제90조 / 형사소송법 제129조·제197조의3·제200조의5·제211조·제212조·제213조의2·제216조·제219조·제244조의3 / 국가유산청 특별사법경찰관리 직무규정 제12조 / 경찰범죄수사규칙 제23조
-    <div class="app-version" id="appVersion"></div>
+    <div class="app-version"><span id="appVersion"></span><span id="offlineState"></span></div>
   </div>
 </footer>
 
@@ -428,11 +440,12 @@ html.show-open, html.show-open body { overflow: hidden; }
 <div class="show-overlay" id="showOverlay" hidden role="dialog" aria-modal="true" aria-label="전체화면 보기 · Full Screen">
   <div class="show-top">
     <strong id="showNum"></strong>
-    <span class="show-voice" id="showVoice">음성 미지원 — 텍스트만 표시</span>
+    <span class="h-tag show-tag" id="showTag" hidden></span>
+    <span class="show-voice" id="showVoice" role="status"></span>
   </div>
   <div class="show-stage">
     <div class="show-body" id="showBody" tabindex="0">
-      <div class="show-text" id="showText" data-lang="en" lang="en-US"></div>
+      <div class="show-text" id="showText" data-lang="en" lang="en-US" aria-live="polite" aria-atomic="true"></div>
     </div>
     <button class="show-more" id="showMore" type="button" hidden aria-label="아래로 더 보기 · Scroll down">▼</button>
   </div>
@@ -453,7 +466,7 @@ html.show-open, html.show-open body { overflow: hidden; }
 <script>
 // ────────────────────────────────────────────────
 //  ▼ 배포할 때마다 이 한 줄만 바꾸세요. 화면 맨 아래에 그대로 표시됩니다.
-const APP_VERSION = 'v5.0 · 2026-11-25';
+const APP_VERSION = 'v5.1 · 2026-12-18';
 // ────────────────────────────────────────────────
 (function () {
   const v = document.getElementById('appVersion');
@@ -493,14 +506,14 @@ const groups = [
         id: 'reassure_no_issue',
         label: '문제없음 안내',
         ko: '이 물품은 문화유산이 아니어서 문제가 없습니다. 비문화유산임을 확인하는 신청서만 작성해 주시면 됩니다.',
-        en: 'There is no issue with this item — it is not a cultural heritage object. You only need to fill out a simple application form confirming it is not cultural heritage.',
+        en: 'There is no issue with this item — it is not a cultural heritage object. You only need to fill out an application form confirming it is not cultural heritage.',
         ja: 'この物品は文化財ではありませんので、問題ございません。非文化財であることを確認する申請書をご記入いただくだけで結構です。',
         zh: '此物品并非文物，没有问题。您只需填写一份确认其为非文物的申请书即可。',
         zhTW: '此物品並非文物，沒有問題。您只需填寫一份確認其為非文物的申請書即可。',
         es: 'No hay ningún problema con este objeto, ya que no es un bien cultural. Solo necesita completar un formulario que confirma que no se trata de un bien cultural.',
-        pt: 'Não há nenhum problema com este objeto — ele não é um bem cultural. Basta preencher um simples formulário confirmando que não se trata de um bem cultural.',
-        de: 'Mit diesem Gegenstand gibt es kein Problem — er ist kein Kulturgut. Sie müssen lediglich ein einfaches Antragsformular zur Bestätigung ausfüllen.',
-        fr: 'Il n\'y a aucun problème avec cet objet — il ne s\'agit pas d\'un bien culturel. Vous n\'avez qu\'à remplir un simple formulaire de confirmation.'
+        pt: 'Não há nenhum problema com este objeto — ele não é um bem cultural. Basta preencher um formulário confirmando que não se trata de um bem cultural.',
+        de: 'Mit diesem Gegenstand gibt es kein Problem — er ist kein Kulturgut. Sie müssen lediglich ein Antragsformular zur Bestätigung ausfüllen, dass es sich nicht um Kulturgut handelt.',
+        fr: 'Il n\'y a aucun problème avec cet objet — il ne s\'agit pas d\'un bien culturel. Vous n\'avez qu\'à remplir un formulaire confirmant qu\'il ne s\'agit pas d\'un bien culturel.'
       }
     ]
   },
@@ -513,14 +526,14 @@ const groups = [
         id: 'procedure_intro',
         label: '확인 절차 안내',
         ko: '대한민국 문화유산법에 따라 문화유산 여부를 확인하는 절차입니다. 협조 부탁드립니다.',
-        en: 'This is a verification procedure under the Cultural Heritage Act of the Republic of Korea. Your cooperation is appreciated.',
+        en: 'This is a procedure under the Cultural Heritage Act of the Republic of Korea to determine whether an item is cultural heritage. Your cooperation is appreciated.',
         ja: '大韓民国の「文化遺産法」に基づき、文化財該当性を確認する手続きでございます。ご協力をお願いいたします。',
         zh: '根据大韩民国《文化遗产法》，我们正在进行文物确认手续，请您配合。',
         zhTW: '根據大韓民國《文化遺產法》，我們正在進行文物確認手續，請您配合。',
-        es: 'Este es un procedimiento de verificación conforme a la Ley de Patrimonio Cultural de la República de Corea. Le agradecemos su cooperación.',
-        pt: 'Este é um procedimento de verificação previsto na Lei do Patrimônio Cultural da República da Coreia. Agradecemos a sua cooperação.',
-        de: 'Dies ist ein Überprüfungsverfahren gemäß dem Kulturerbegesetz der Republik Korea. Wir bitten um Ihre Mitwirkung.',
-        fr: 'Il s\'agit d\'une procédure de vérification conformément à la loi sur le patrimoine culturel de la République de Corée. Nous vous remercions de votre coopération.'
+        es: 'Este es un procedimiento para verificar si un objeto es un bien cultural, conforme a la Ley de Patrimonio Cultural de la República de Corea. Le agradecemos su cooperación.',
+        pt: 'Este é um procedimento para verificar se um objeto é um bem cultural, previsto na Lei do Patrimônio Cultural da República da Coreia. Agradecemos a sua cooperação.',
+        de: 'Dies ist ein Verfahren gemäß dem Kulturerbegesetz der Republik Korea, in dem geprüft wird, ob es sich bei einem Gegenstand um Kulturgut handelt. Wir bitten um Ihre Mitwirkung.',
+        fr: 'Il s\'agit d\'une procédure visant à vérifier si un objet est un bien culturel, conformément à la loi sur le patrimoine culturel de la République de Corée. Nous vous remercions de votre coopération.'
       },
       {
         id: 'application_form',
@@ -530,9 +543,9 @@ const groups = [
         ja: '非文化財国外搬出確認申請書に個人情報をご記入ください。氏名、生年月日、住所、電話番号、国籍、到着国、署名の各欄を手書きでお願いいたします。',
         zh: '请填写非文物出境确认申请书。请以手写方式填写以下各项：姓名、出生日期、地址、电话号码、国籍、到达国、签名。',
         zhTW: '請填寫非文物出境確認申請書。請以手寫方式填寫以下各項：姓名、出生日期、地址、電話號碼、國籍、到達國、簽名。',
-        es: 'Por favor, complete a mano la Solicitud de Confirmación de Exportación de Objeto No Catalogado como Bien Cultural. Rellene los siguientes campos: nombre, fecha de nacimiento, domicilio, número de teléfono, nacionalidad, país de destino y firma.',
-        pt: 'Por favor, preencha à mão o Formulário de Solicitação de Confirmação de Exportação de Objeto Não Classificado como Bem Cultural. Complete os seguintes campos: nome, data de nascimento, endereço, número de telefone, nacionalidade, país de destino e assinatura.',
-        de: 'Bitte füllen Sie den Antrag auf Bestätigung der Ausfuhr von Nicht-Kulturgut handschriftlich aus. Tragen Sie die folgenden Felder ein: Name, Geburtsdatum, Adresse, Telefonnummer, Staatsangehörigkeit, Zielland und Unterschrift.',
+        es: 'Por favor, complete a mano la Solicitud de Confirmación de Exportación de Objeto que No Constituye Bien Cultural. Rellene los siguientes campos: nombre, fecha de nacimiento, domicilio, número de teléfono, nacionalidad, país de destino y firma.',
+        pt: 'Por favor, preencha à mão o Formulário de Solicitação de Confirmação de Exportação de Objeto que Não Constitui Bem Cultural. Complete os seguintes campos: nome, data de nascimento, endereço, número de telefone, nacionalidade, país de destino e assinatura.',
+        de: 'Bitte füllen Sie den Antrag auf Bestätigung der Ausfuhr von Nicht-Kulturgut handschriftlich aus. Füllen Sie die folgenden Felder aus: Name, Geburtsdatum, Adresse, Telefonnummer, Staatsangehörigkeit, Zielland und Unterschrift.',
         fr: 'Veuillez remplir à la main le formulaire de demande de confirmation d\'exportation de bien non culturel. Veuillez compléter les champs suivants : nom, date de naissance, adresse, numéro de téléphone, nationalité, pays de destination et signature.'
       }
     ]
@@ -546,40 +559,40 @@ const groups = [
         id: 'refusal_retry',
         label: '재시도 — 처벌이 아닌 확인 절차',
         ko: '이 신청서는 귀하를 처벌하기 위한 서류가 아닙니다. 귀하가 가지고 계신 물품이 한국의 문화유산에 해당하지 않는다는 사실을 확인하는 행정 절차일 뿐입니다. 작성에 협조해 주시면 절차가 빠르게 마무리되고 곧 출국하실 수 있습니다.',
-        en: 'This application form is not a punitive document. It is simply an administrative procedure to confirm that your item does not qualify as Korean cultural heritage. With your cooperation, the procedure will be completed quickly and you may proceed to your departure.',
-        ja: 'この申請書は、お客様を処罰するための書類ではございません。お持ちの物品が韓国の文化財に該当しないことを確認するための行政手続きにすぎません。ご協力いただければ、手続きは速やかに完了し、すぐにご出国いただけます。',
-        zh: '此申请书并非用于处罚您的文件，仅是确认您所持物品不属于韩国文物的行政程序。请您配合，程序将很快完成，您即可顺利出境。',
-        zhTW: '此申請書並非用於處罰您的文件，僅是確認您所持物品不屬於韓國文物的行政程序。請您配合，程序將很快完成，您即可順利出境。',
-        es: 'Este formulario no es un documento sancionador. Se trata únicamente de un trámite administrativo para confirmar que su objeto no constituye un bien cultural coreano. Con su cooperación, el procedimiento concluirá rápidamente y podrá continuar con su salida.',
-        pt: 'Este formulário não é um documento punitivo. Trata-se apenas de um procedimento administrativo para confirmar que o seu objeto não se enquadra como bem cultural coreano. Com a sua cooperação, o procedimento será concluído rapidamente e você poderá seguir para o embarque.',
-        de: 'Dieses Antragsformular ist kein Strafdokument. Es handelt sich lediglich um ein Verwaltungsverfahren zur Bestätigung, dass Ihr Gegenstand kein koreanisches Kulturgut darstellt. Mit Ihrer Mitwirkung wird das Verfahren zügig abgeschlossen und Sie können Ihre Ausreise fortsetzen.',
-        fr: 'Ce formulaire n\'est pas un document punitif. Il s\'agit simplement d\'une procédure administrative visant à confirmer que votre objet n\'est pas un bien culturel coréen. Avec votre coopération, la procédure sera rapidement conclue et vous pourrez poursuivre votre départ.'
+        en: 'This application form is not a punitive document. It is simply an administrative procedure to confirm that your item does not qualify as Korean cultural heritage. If you cooperate by filling it out, the procedure will be completed quickly and you may proceed to your departure.',
+        ja: 'この申請書は、お客様を処罰するための書類ではございません。お持ちの物品が韓国の文化財に該当しないことを確認するための行政手続きにすぎません。ご記入にご協力いただければ、手続きは速やかに完了し、すぐにご出国いただけます。',
+        zh: '此申请书并非用于处罚您的文件，仅是确认您所持物品不属于韩国文物的行政程序。如您配合填写，程序将很快完成，您即可顺利出境。',
+        zhTW: '此申請書並非用於處罰您的文件，僅是確認您所持物品不屬於韓國文物的行政程序。如您配合填寫，程序將很快完成，您即可順利出境。',
+        es: 'Este formulario no es un documento sancionador. Se trata únicamente de un trámite administrativo para confirmar que su objeto no constituye un bien cultural coreano. Si coopera completándolo, el procedimiento concluirá rápidamente y podrá continuar con su salida.',
+        pt: 'Este formulário não é um documento punitivo. Trata-se apenas de um procedimento administrativo para confirmar que o seu objeto não se enquadra como bem cultural coreano. Se você cooperar preenchendo-o, o procedimento será concluído rapidamente e você poderá deixar o país em breve.',
+        de: 'Dieses Antragsformular ist kein Strafdokument. Es handelt sich lediglich um ein Verwaltungsverfahren zur Bestätigung, dass Ihr Gegenstand kein koreanisches Kulturgut darstellt. Wenn Sie beim Ausfüllen mitwirken, wird das Verfahren zügig abgeschlossen und Sie können Ihre Ausreise fortsetzen.',
+        fr: 'Ce formulaire n\'est pas un document punitif. Il s\'agit simplement d\'une procédure administrative visant à confirmer que votre objet n\'est pas un bien culturel coréen. Si vous coopérez en le remplissant, la procédure sera rapidement conclue et vous pourrez poursuivre votre départ.'
       },
       {
         id: 'ex_officio_notice',
         label: '거부 시 직권 감정 통보',
         ko: '신청서 작성을 거부하시더라도 본 위원은 직권으로 외관 감정을 진행합니다. 그 결과 본 물품이 한국 문화유산으로 확인되면, 한국 법률(문화유산법 제60조 및 제90조)에 따라 무허가 반출로 처벌받을 수 있으며 물품은 몰수될 수 있습니다.',
-        en: 'Even if you refuse to fill out the form, I will proceed with an ex officio visual appraisal. If the item is confirmed as Korean cultural heritage, you may face criminal penalties under Korean law (Cultural Heritage Act, Articles 60 and 90) for unauthorized export, and the item may be confiscated.',
+        en: 'Even if you refuse to fill out the form, I will proceed with an ex officio visual appraisal. If the item is confirmed as Korean cultural heritage, you may face penalties under Korean law (Cultural Heritage Act, Articles 60 and 90) for unauthorized export, and the item may be confiscated.',
         ja: '申請書の作成を拒否されましても、本委員は職権で外観鑑定を行います。その結果、本物品が韓国の文化財と確認された場合、韓国法（文化遺産法第60条および第90条）に基づき無許可搬出として処罰される可能性があり、物品は没収されることがあります。',
-        zh: '即使您拒绝填写申请书，本委员仍将依职权进行外观鉴定。若该物品被确认为韩国文物，您可能依据韩国法律（《文化遗产法》第60条及第90条）以无许可出境而受到处罚，物品也可能被没收。',
-        zhTW: '即使您拒絕填寫申請書，本委員仍將依職權進行外觀鑑定。若該物品被確認為韓國文物，您可能依據韓國法律（《文化遺產法》第60條及第90條）以無許可出境而受到處罰，物品也可能被沒收。',
-        es: 'Aunque usted se niegue a completar el formulario, procederé a realizar un peritaje visual de oficio. Si se confirma que el objeto es un bien cultural coreano, podría enfrentar sanciones penales conforme a la ley coreana (Ley de Patrimonio Cultural, artículos 60 y 90) por exportación no autorizada, y el objeto podría ser decomisado.',
-        pt: 'Mesmo que você se recuse a preencher o formulário, procederei a uma perícia visual de ofício. Se o objeto for confirmado como bem cultural coreano, você poderá sofrer sanções penais nos termos da legislação coreana (Lei do Patrimônio Cultural, artigos 60 e 90) por exportação não autorizada, e o objeto poderá ser confiscado.',
-        de: 'Auch bei Ihrer Weigerung wird eine amtliche äußerliche Begutachtung durchgeführt. Wird der Gegenstand als koreanisches Kulturgut bestätigt, drohen nach koreanischem Recht (Kulturerbegesetz, Art. 60 und 90) strafrechtliche Sanktionen wegen unerlaubter Ausfuhr, und der Gegenstand kann eingezogen werden.',
-        fr: 'Même en cas de refus de votre part, je procéderai à une expertise visuelle d\'office. Si l\'objet est confirmé comme bien culturel coréen, vous pourriez encourir des sanctions pénales en vertu de la loi coréenne (Loi sur le patrimoine culturel, articles 60 et 90) pour exportation non autorisée, et l\'objet pourra être confisqué.'
+        zh: '即使您拒绝填写申请书，本委员仍将依职权进行外观鉴定。若该物品被确认为韩国文物，您可能依据韩国法律（《文化遗产法》第60条及第90条）因未经许可将该物品携带出境而受到处罚，物品也可能被没收。',
+        zhTW: '即使您拒絕填寫申請書，本委員仍將依職權進行外觀鑑定。若該物品被確認為韓國文物，您可能依據韓國法律（《文化遺產法》第60條及第90條）因未經許可將該物品攜帶出境而受到處罰，物品也可能被沒收。',
+        es: 'Aunque usted se niegue a completar el formulario, procederé a realizar un peritaje visual de oficio. Si se confirma que el objeto es un bien cultural coreano, podría enfrentar sanciones conforme a la ley coreana (Ley de Patrimonio Cultural, artículos 60 y 90) por exportación no autorizada, y el objeto podría ser decomisado.',
+        pt: 'Mesmo que você se recuse a preencher o formulário, procederei a uma perícia visual de ofício. Se o objeto for confirmado como bem cultural coreano, você poderá sofrer sanções nos termos da legislação coreana (Lei do Patrimônio Cultural, artigos 60 e 90) por exportação não autorizada, e o objeto poderá ser confiscado.',
+        de: 'Auch bei Ihrer Weigerung wird von Amts wegen eine Begutachtung des äußeren Erscheinungsbildes durchgeführt. Wird der Gegenstand als koreanisches Kulturgut bestätigt, drohen nach koreanischem Recht (Kulturerbegesetz, Artikel 60 und 90) Sanktionen wegen unerlaubter Ausfuhr, und der Gegenstand kann eingezogen werden.',
+        fr: 'Même en cas de refus de votre part, je procéderai à une expertise visuelle d\'office. Si l\'objet est confirmé comme bien culturel coréen, vous pourriez encourir des sanctions en vertu de la loi coréenne (Loi sur le patrimoine culturel, articles 60 et 90) pour exportation non autorisée, et l\'objet pourra être confisqué.'
       },
       {
         id: 'ex_officio_result_heritage',
         label: '직권 감정 결과 — 일반동산 확정',
         ko: '본 위원의 직권 감정 결과, 본 물품은 한국의 일반동산문화유산에 해당합니다. 따라서 본 절차는 후속 처분 단계로 이행됩니다. 지금부터의 절차는 한국 법률에 따라 진행됨을 알려드립니다.',
-        en: 'Based on my ex officio appraisal, this item qualifies as General Movable Cultural Heritage of Korea. The procedure will therefore proceed to the subsequent enforcement stage. Please be advised that all further steps will be conducted in accordance with Korean law.',
+        en: 'Based on my ex officio appraisal, this item qualifies as General Movable Cultural Heritage of Korea. The procedure will therefore proceed to the stage of subsequent measures. Please be advised that all further steps will be conducted in accordance with Korean law.',
         ja: '本委員の職権鑑定の結果、本物品は韓国の一般動産文化遺産に該当します。したがいまして、本手続きは後続の処分段階へ移行いたします。これ以降の手続きは韓国法に基づき進められますことをお知らせいたします。',
         zh: '经本委员依职权鉴定，本物品属于韩国一般动产文化遗产。因此，本程序将进入后续处分阶段。请您知悉，之后的所有程序将依照韩国法律进行。',
         zhTW: '經本委員依職權鑑定，本物品屬於韓國一般動產文化遺產。因此，本程序將進入後續處分階段。請您知悉，之後的所有程序將依照韓國法律進行。',
-        es: 'Según mi peritaje de oficio, este objeto constituye un bien cultural mueble general de Corea. Por lo tanto, el procedimiento pasará a la siguiente etapa de aplicación de la ley. Le informo que todos los pasos posteriores se llevarán a cabo conforme a la ley coreana.',
-        pt: 'De acordo com a minha perícia de ofício, este objeto constitui bem cultural móvel geral da Coreia. Portanto, o procedimento passará à etapa subsequente de execução. Informo que todas as etapas seguintes serão conduzidas conforme a legislação coreana.',
-        de: 'Nach meiner amtlichen Begutachtung handelt es sich bei diesem Gegenstand um allgemeines bewegliches Kulturgut Koreas. Das Verfahren geht daher in die nachfolgende Vollzugsphase über. Bitte beachten Sie, dass alle weiteren Schritte nach koreanischem Recht erfolgen.',
-        fr: 'Selon mon expertise d\'office, cet objet constitue un bien culturel mobilier général de Corée. La procédure passe donc à la phase de traitement subséquent. Veuillez noter que toutes les étapes suivantes seront effectuées conformément à la loi coréenne.'
+        es: 'Según mi peritaje de oficio, este objeto constituye un bien cultural mueble general de Corea. Por lo tanto, el procedimiento pasará a la etapa de las medidas posteriores. Le informo que todos los pasos posteriores se llevarán a cabo conforme a la ley coreana.',
+        pt: 'De acordo com a minha perícia de ofício, este objeto constitui bem cultural móvel geral da Coreia. Portanto, o procedimento passará à etapa das medidas subsequentes. Informo que todas as etapas seguintes serão conduzidas conforme a legislação coreana.',
+        de: 'Nach meiner von Amts wegen durchgeführten Begutachtung handelt es sich bei diesem Gegenstand um allgemeines bewegliches Kulturgut Koreas. Das Verfahren geht daher in die Phase der weiteren behördlichen Maßnahmen über. Bitte beachten Sie, dass alle weiteren Schritte nach koreanischem Recht erfolgen.',
+        fr: 'Selon mon expertise d\'office, cet objet constitue un bien culturel mobilier général de Corée. La procédure passe donc à la phase des mesures ultérieures. Veuillez noter que toutes les étapes suivantes seront effectuées conformément à la loi coréenne.'
       }
     ]
   },
@@ -604,15 +617,15 @@ const groups = [
       {
         id: 'standby_for_paperwork',
         label: '서류 작성 대기 (사후)',
-        ko: '잠시 기다려 주시기 바랍니다. 비문화유산 확인 신청서 작성에 협조 부탁드립니다.',
-        en: 'Please wait a moment. We kindly ask for your cooperation in completing the Non-Cultural Heritage Confirmation Application form.',
-        ja: '少々お待ちください。非文化財確認申請書の作成にご協力をお願いいたします。',
-        zh: '请稍候。请您协助填写非文物确认申请书。',
-        zhTW: '請稍候。請您協助填寫非文物確認申請書。',
-        es: 'Espere un momento, por favor. Le solicitamos su cooperación para completar la Solicitud de Confirmación de Objeto No Catalogado como Bien Cultural.',
-        pt: 'Por favor, aguarde um momento. Pedimos a sua cooperação no preenchimento do Formulário de Confirmação de Objeto Não Classificado como Bem Cultural.',
-        de: 'Einen Moment bitte. Wir bitten um Ihre Mitwirkung beim Ausfüllen des Antrags auf Bestätigung von Nicht-Kulturgut.',
-        fr: 'Veuillez patienter un instant. Nous sollicitons votre coopération pour remplir le formulaire de confirmation de bien non culturel.'
+        ko: '잠시 기다려 주시기 바랍니다. 비문화유산 국외반출 확인신청서 작성에 협조 부탁드립니다.',
+        en: 'Please wait a moment. We kindly ask for your cooperation in completing the Application for Confirmation of Non-Cultural Heritage Export.',
+        ja: '少々お待ちください。非文化財国外搬出確認申請書の作成にご協力をお願いいたします。',
+        zh: '请稍候。请您协助填写非文物出境确认申请书。',
+        zhTW: '請稍候。請您協助填寫非文物出境確認申請書。',
+        es: 'Espere un momento, por favor. Le solicitamos su cooperación para completar la Solicitud de Confirmación de Exportación de Objeto que No Constituye Bien Cultural.',
+        pt: 'Por favor, aguarde um momento. Pedimos a sua cooperação no preenchimento do Formulário de Solicitação de Confirmação de Exportação de Objeto que Não Constitui Bem Cultural.',
+        de: 'Einen Moment bitte. Wir bitten um Ihre Mitwirkung beim Ausfüllen des Antrags auf Bestätigung der Ausfuhr von Nicht-Kulturgut.',
+        fr: 'Veuillez patienter un instant. Nous sollicitons votre coopération pour remplir le formulaire de demande de confirmation d\'exportation de bien non culturel.'
       },
       {
         id: 'video_consultation',
@@ -644,21 +657,22 @@ const groups = [
         zhTW: '經鑑定，此物品為非文物。您可以正常攜帶出境，沒有問題。',
         es: 'Se ha confirmado que el objeto no es un bien cultural. Puede llevarlo al extranjero sin ningún problema.',
         pt: 'Foi confirmado que o objeto não é um bem cultural. Você pode levá-lo para o exterior sem nenhum problema.',
-        de: 'Der Gegenstand wurde als Nicht-Kulturgut bestätigt. Sie können ihn ohne Weiteres mitnehmen.',
-        fr: 'L\'objet a été confirmé comme bien non culturel. Vous pouvez tout à fait l\'emporter avec vous.'
+        de: 'Der Gegenstand wurde als Nicht-Kulturgut bestätigt. Sie können ihn ohne Weiteres ins Ausland mitnehmen.',
+        fr: 'L\'objet a été confirmé comme bien non culturel. Vous pouvez tout à fait l\'emporter à l\'étranger.'
       },
       {
         id: 'non_heritage_with_seal',
+        branch: true,   // 5.1과 갈리는 다른 경우(방문 감정) — 전체화면 '다음'으로는 넘어오지 않는다
         label: '비문화유산 — 표지 부착 (방문 감정)',
-        ko: '비문화유산으로 확인되었습니다. 물품 또는 포장 상자에 비문화유산 확인 표지를 부착해 드립니다. 출국 시까지 표지를 떼지 마십시오.',
-        en: 'The item has been confirmed as non-cultural heritage. A non-cultural heritage confirmation seal will be affixed to the item or its packaging. Please do not remove the seal until your departure.',
-        ja: '非文化財として確認されました。物品または包装にこれを示す確認シールを貼付いたします。ご出国までシールを剥がさないでください。',
-        zh: '经鉴定，此物品为非文物。我们将在物品或包装上贴附非文物确认标签。出境前请勿撕除标签。',
-        zhTW: '經鑑定，此物品為非文物。我們將在物品或包裝上貼附非文物確認標籤。出境前請勿撕除標籤。',
-        es: 'Se ha confirmado que el objeto no es un bien cultural. Se colocará un sello de confirmación en el objeto o en su embalaje. Por favor, no retire el sello hasta su salida del país.',
-        pt: 'Foi confirmado que o objeto não é um bem cultural. Um selo de confirmação de bem não cultural será afixado no objeto ou na embalagem. Por favor, não retire o selo até a sua partida.',
-        de: 'Der Gegenstand wurde als Nicht-Kulturgut bestätigt. Wir bringen einen Bestätigungsaufkleber auf dem Gegenstand oder dessen Verpackung an. Bitte entfernen Sie den Aufkleber nicht bis zu Ihrer Ausreise.',
-        fr: 'L\'objet a été confirmé comme bien non culturel. Une étiquette de confirmation de bien non culturel sera apposée sur l\'objet ou son emballage. Veuillez ne pas retirer l\'étiquette avant votre départ.'
+        ko: '비문화유산으로 확인되었습니다. 물품 또는 포장 상자에 비문화유산 확인표지를 부착해 드립니다. 출국장 보안검색을 통과할 때까지 표지를 떼지 마십시오.',
+        en: 'The item has been confirmed as non-cultural heritage. A non-cultural heritage confirmation seal will be affixed to the item or its packaging box. Please do not remove the seal until you have passed departure security.',
+        ja: '非文化財として確認されました。物品または包装箱にこれを示す確認シールを貼付いたします。出国時の保安検査を通過されるまでシールを剥がさないでください。',
+        zh: '经鉴定，此物品为非文物。我们将在物品或包装盒上贴附非文物确认标签。在通过出境安检之前，请勿撕除标签。',
+        zhTW: '經鑑定，此物品為非文物。我們將在物品或包裝盒上貼附非文物確認標籤。在通過出境安檢之前，請勿撕除標籤。',
+        es: 'Se ha confirmado que el objeto no es un bien cultural. Se colocará un sello de confirmación en el objeto o en su caja de embalaje. Por favor, no retire el sello hasta haber pasado el control de seguridad de salida.',
+        pt: 'Foi confirmado que o objeto não é um bem cultural. Um selo de confirmação de bem não cultural será afixado no objeto ou na caixa da embalagem. Por favor, não retire o selo até passar pela inspeção de segurança do embarque.',
+        de: 'Der Gegenstand wurde als Nicht-Kulturgut bestätigt. Wir bringen einen Bestätigungsaufkleber auf dem Gegenstand oder dessen Verpackungskarton an. Bitte entfernen Sie den Aufkleber nicht, bevor Sie die Sicherheitskontrolle bei der Ausreise passiert haben.',
+        fr: 'L\'objet a été confirmé comme bien non culturel. Une étiquette de confirmation de bien non culturel sera apposée sur l\'objet ou sa boîte d\'emballage. Veuillez ne pas retirer l\'étiquette avant d\'avoir passé le contrôle de sûreté au départ.'
       },
       {
         id: 'seal_tape_notice',
@@ -670,11 +684,12 @@ const groups = [
         zhTW: '貼在物品或行李上的確認標籤和安全膠帶，表示該物品已接受文物鑑定。在通過出境安檢之前，請勿撕除。之後撕除也不會留下痕跡。',
         es: 'El sello de confirmación y la cinta de seguridad colocados en su objeto o equipaje indican que ha sido sometido a un peritaje de bienes culturales. Por favor, no los retire hasta haber pasado el control de seguridad de salida. Después podrá retirarlos sin que queden marcas.',
         pt: 'O selo de confirmação e a fita de segurança afixados no seu objeto ou bagagem indicam que ele passou por perícia de bens culturais. Por favor, não os retire até passar pela inspeção de segurança do embarque. Depois, você poderá removê-los sem deixar marcas.',
-        de: 'Der Bestätigungsaufkleber und das Sicherheitsklebeband an Ihrem Gegenstand bzw. Gepäck zeigen, dass eine Kulturgutbegutachtung durchgeführt wurde. Bitte entfernen Sie sie nicht, bevor Sie die Sicherheitskontrolle bei der Ausreise passiert haben. Danach lassen sie sich rückstandsfrei entfernen.',
-        fr: 'L\'étiquette de confirmation et le ruban de sécurité apposés sur votre objet ou vos bagages indiquent qu\'il a fait l\'objet d\'une expertise de bien culturel. Veuillez ne pas les retirer avant d\'avoir passé le contrôle de sûreté au départ. Vous pourrez ensuite les retirer sans laisser de traces.'
+        de: 'Der Bestätigungsaufkleber und das Sicherheitsklebeband an Ihrem Gegenstand oder Gepäckstück zeigen, dass eine Kulturgutbegutachtung durchgeführt wurde. Bitte entfernen Sie sie nicht, bevor Sie die Sicherheitskontrolle bei der Ausreise passiert haben. Danach lassen sie sich rückstandsfrei entfernen.',
+        fr: 'L\'étiquette de confirmation et le ruban de sécurité apposés sur votre objet ou vos bagages indiquent que l\'expertise de bien culturel a été effectuée. Veuillez ne pas les retirer avant d\'avoir passé le contrôle de sûreté au départ. Vous pourrez ensuite les retirer sans laisser de traces.'
       },
       {
         id: 'heritage_confirmed',
+        branch: true,   // 비문화유산 안내와 갈리는 다른 판정 — 전체화면 '다음'으로는 넘어오지 않는다
         label: '일반동산문화유산 — 반출 불허',
         ko: '감정 결과 이 물품은 대한민국의 일반동산문화유산에 해당합니다. 「문화유산의 보존 및 활용에 관한 법률」 제60조에 따라 국외 반출이 금지됩니다.',
         en: 'The appraisal result indicates that this item qualifies as General Movable Cultural Heritage of the Republic of Korea. Under Article 60 of the Act on Conservation and Utilization of Cultural Heritage, its export is prohibited.',
@@ -690,14 +705,14 @@ const groups = [
         id: 'unauthorized_export_violation',
         label: '위법·몰수 안내',
         ko: '이 물품을 허가 없이 반출하려 한 행위는 「문화유산법」상 위법에 해당합니다. 따라서 물품에 대한 몰수 절차를 진행하게 되며, 그 첫 단계로 임의제출 절차를 안내해 드리겠습니다. 협조 부탁드립니다.',
-        en: 'Attempting to export this item without authorization constitutes a violation under the Korean Cultural Heritage Act. Accordingly, a confiscation procedure will be initiated, beginning with the voluntary submission process as its first step. Your cooperation is requested.',
-        ja: '許可なくこの物品を国外へ搬出しようとした行為は、韓国の文化遺産関連法令に違反します。よって、物品に対する没収手続きを進めることとなり、その第一段階として任意提出の手続きをご案内いたします。ご協力をお願いいたします。',
-        zh: '试图未经许可将此物品携带出境的行为，违反了韩国文化遗产相关法律。因此，将对此物品启动没收程序，并以自愿提交程序作为第一步。请您配合。',
-        zhTW: '試圖未經許可將此物品攜帶出境的行為，違反了韓國文化遺產相關法律。因此，將對此物品啟動沒收程序，並以自願提交程序作為第一步。請您配合。',
-        es: 'Intentar exportar este objeto sin autorización constituye una infracción de la Ley de Patrimonio Cultural de Corea. En consecuencia, se iniciará un procedimiento de decomiso, cuyo primer paso es el proceso de entrega voluntaria. Le solicitamos su cooperación.',
-        pt: 'A tentativa de exportar este objeto sem autorização constitui infração à Lei do Patrimônio Cultural da Coreia. Por conseguinte, será iniciado um procedimento de confisco, cuja primeira etapa é o processo de entrega voluntária. Pedimos a sua cooperação.',
-        de: 'Der Versuch, diesen Gegenstand ohne Genehmigung auszuführen, stellt einen Verstoß gegen das koreanische Kulturerbegesetz dar. Daher wird ein Einziehungsverfahren eingeleitet, das mit der freiwilligen Übergabe als ersten Schritt beginnt. Wir bitten um Ihre Mitwirkung.',
-        fr: 'La tentative d\'exportation de cet objet sans autorisation constitue une infraction à la loi coréenne sur le patrimoine culturel. Par conséquent, une procédure de confiscation sera engagée, dont la première étape est la remise volontaire. Nous vous demandons votre coopération.'
+        en: 'Attempting to export this item without authorization constitutes a violation under the Korean Cultural Heritage Act. Accordingly, a confiscation procedure will be initiated, and as its first step I will explain the voluntary submission procedure. Your cooperation is requested.',
+        ja: '許可なくこの物品を国外へ搬出しようとした行為は、韓国の「文化遺産法」に違反します。よって、物品に対する没収手続きを進めることとなり、その第一段階として任意提出の手続きをご案内いたします。ご協力をお願いいたします。',
+        zh: '试图未经许可将此物品携带出境的行为，违反了韩国《文化遗产法》。因此，将对此物品启动没收程序，作为第一步，我将向您说明自愿提交程序。请您配合。',
+        zhTW: '試圖未經許可將此物品攜帶出境的行為，違反了韓國《文化遺產法》。因此，將對此物品啟動沒收程序，作為第一步，我將向您說明自願提交程序。請您配合。',
+        es: 'Intentar exportar este objeto sin autorización constituye una infracción de la Ley de Patrimonio Cultural de Corea. En consecuencia, se iniciará un procedimiento de decomiso, y, como primer paso, le explicaré el procedimiento de entrega voluntaria. Le solicitamos su cooperación.',
+        pt: 'A tentativa de exportar este objeto sem autorização constitui infração à Lei do Patrimônio Cultural da Coreia. Por conseguinte, será iniciado um procedimento de confisco, e, como primeira etapa, vou explicar o procedimento de entrega voluntária. Pedimos a sua cooperação.',
+        de: 'Der Versuch, diesen Gegenstand ohne Genehmigung auszuführen, stellt einen Verstoß gegen das koreanische Kulturerbegesetz dar. Daher wird ein Einziehungsverfahren eingeleitet; als ersten Schritt erläutere ich Ihnen das Verfahren der freiwilligen Übergabe. Wir bitten um Ihre Mitwirkung.',
+        fr: 'La tentative d\'exportation de cet objet sans autorisation constitue une infraction à la loi coréenne sur le patrimoine culturel. Par conséquent, une procédure de confiscation sera engagée ; dans un premier temps, je vais vous expliquer la procédure de remise volontaire. Nous vous demandons votre coopération.'
       }
     ]
   },
@@ -711,28 +726,28 @@ const groups = [
         label: '특사경 신분 고지 (지명서 제시)',
         restricted: true,
         ko: '이 물품이 일반동산문화유산으로 확인되었습니다. 저는 국가유산청 특별사법경찰관이며, 이것이 제 지명서입니다. 지금부터는 수사 절차로 진행되며, 물품의 임의제출 또는 압수와 그에 따른 조사가 이어집니다. 협조 부탁드립니다.',
-        en: 'This item has been confirmed as General Movable Cultural Heritage. I am a Special Judicial Police Officer of the Korea Heritage Service, and this is my certificate of appointment. From this point the matter proceeds as a criminal investigation: the item will be voluntarily submitted or seized, and an inquiry will follow. Your cooperation is requested.',
+        en: 'This item has been confirmed as General Movable Cultural Heritage. I am a Special Judicial Police Officer of the Korea Heritage Service, and this is my certificate of designation. From this point the matter proceeds as a criminal investigation: the item will be voluntarily submitted or seized, and an inquiry will follow. Your cooperation is requested.',
         ja: 'この物品が一般動産文化遺産に該当することが確認されました。私は韓国・国家遺産庁の特別司法警察官であり、これが私の指名書です。ここからは捜査手続きとして進められ、物品の任意提出または押収と、それに伴う取調べが行われます。ご協力をお願いいたします。',
         zh: '此物品已确认为一般动产文化遗产。我是韩国国家遗产厅的特别司法警察官，这是我的指定证书。从现在起，本案将按侦查程序进行，包括物品的自愿提交或扣押以及随后的调查。请您配合。',
         zhTW: '此物品已確認為一般動產文化遺產。我是韓國國家遺產廳的特別司法警察官，這是我的指定證書。從現在起，本案將按偵查程序進行，包括物品的自願提交或扣押以及隨後的調查。請您配合。',
-        es: 'Se ha confirmado que este objeto es un bien cultural mueble general. Soy Oficial de Policía Judicial Especial del Servicio del Patrimonio de Corea y este es mi certificado de nombramiento. A partir de ahora el asunto se tramita como una investigación penal: el objeto será entregado voluntariamente o incautado, y después se realizará una indagación. Le solicitamos su cooperación.',
+        es: 'Se ha confirmado que este objeto es un bien cultural mueble general. Soy Oficial de Policía Judicial Especial del Servicio del Patrimonio de Corea y este es mi certificado de designación. A partir de ahora el asunto se tramita como una investigación penal: el objeto será entregado voluntariamente o incautado, y después se realizará una indagación. Le solicitamos su cooperación.',
         pt: 'Este objeto foi confirmado como bem cultural móvel geral. Sou Agente Especial de Polícia Judiciária do Serviço do Patrimônio da Coreia e este é o meu certificado de designação. A partir de agora o caso segue como investigação criminal: o objeto será entregue voluntariamente ou apreendido, e em seguida haverá uma apuração. Pedimos a sua cooperação.',
-        de: 'Dieser Gegenstand wurde als allgemeines bewegliches Kulturgut bestätigt. Ich gehöre der Sonderjustizpolizei des Korea Heritage Service, der koreanischen Kulturerbebehörde, an, und dies ist meine Ernennungsurkunde. Ab jetzt wird die Sache als strafrechtliche Ermittlung geführt: Der Gegenstand wird freiwillig übergeben oder beschlagnahmt, anschließend folgt eine Befragung. Wir bitten um Ihre Mitwirkung.',
-        fr: 'Cet objet a été confirmé comme bien culturel mobilier général. Je suis officier de police judiciaire spécial du Service du Patrimoine Coréen, et voici ma carte de désignation. À partir de maintenant, l\'affaire se poursuit dans le cadre d\'une enquête pénale : l\'objet sera remis volontairement ou saisi, puis une audition suivra. Votre coopération est requise.'
+        de: 'Dieser Gegenstand wurde als allgemeines bewegliches Kulturgut bestätigt. Ich gehöre der Sonderjustizpolizei des Korea Heritage Service, der koreanischen Kulturerbebehörde, an, und dies ist die Bescheinigung über meine Bestellung. Ab jetzt wird die Sache als strafrechtliche Ermittlung geführt: Der Gegenstand wird freiwillig übergeben oder beschlagnahmt, anschließend folgt eine Befragung. Wir bitten um Ihre Mitwirkung.',
+        fr: 'Cet objet a été confirmé comme bien culturel mobilier général. Je suis officier de police judiciaire spécial du Service du Patrimoine Coréen, et voici mon acte de désignation. À partir de maintenant, l\'affaire se poursuit dans le cadre d\'une enquête pénale : l\'objet sera remis volontairement ou saisi, puis une audition suivra. Nous vous demandons votre coopération.'
       },
       {
         id: 'investigation_rights',
         label: '수사 권리 고지 (경위 질문 전)',
         restricted: true,
         ko: '지금부터 이 물품의 입수와 반출 경위를 여쭙겠습니다. 그에 앞서 다음 권리를 알려드립니다. 귀하는 진술을 거부할 수 있으며, 진술하지 않더라도 불이익을 받지 않습니다. 귀하의 진술은 법정에서 증거로 사용될 수 있습니다. 귀하는 변호인의 도움을 받을 수 있습니다. 수사 과정에서 법령 위반이나 인권 침해가 있다고 생각되시면 검사에게 구제를 신청할 수 있습니다. 이해되지 않는 부분이 있으면 질문해 주십시오.',
-        en: 'I will now ask you how you acquired this item and how you came to take it out of the country. Before that, I must inform you of your rights. You have the right to remain silent, and you will suffer no disadvantage for not answering. Anything you say may be used as evidence in court. You have the right to the assistance of a lawyer. If you believe the investigation violates the law or your human rights, you may apply to a prosecutor for relief. If anything is unclear, please ask.',
+        en: 'I will now ask you how you acquired this item and the circumstances in which you were taking it out of the country. Before that, I must inform you of your rights. You have the right to remain silent, and you will suffer no disadvantage for not answering. Anything you say may be used as evidence in court. You have the right to the assistance of a lawyer. If you believe the investigation violates the law or your human rights, you may apply to a prosecutor for relief. If anything is unclear, please ask.',
         ja: 'これから、この物品の入手経緯と国外へ持ち出そうとした経緯についてお伺いします。その前に、お客様の権利をご説明いたします。お客様には供述を拒否する権利があり、供述しなくても不利益を受けることはありません。お客様の供述は法廷で証拠として用いられることがあります。お客様は弁護人の援助を受けることができます。捜査の過程で法令違反や人権侵害があるとお考えの場合は、検事に救済を申し立てることができます。ご不明な点があればご質問ください。',
         zh: '现在我将询问您此物品的取得经过以及携带出境的经过。在此之前，先告知您以下权利。您有权拒绝陈述，不陈述也不会因此受到不利对待。您的陈述可能在法庭上作为证据使用。您有权获得律师的帮助。如果您认为侦查过程中存在违法或侵犯人权的情形，可以向检察官申请救济。如有不明之处，请提问。',
         zhTW: '現在我將詢問您此物品的取得經過以及攜帶出境的經過。在此之前，先告知您以下權利。您有權拒絕陳述，不陳述也不會因此受到不利對待。您的陳述可能在法庭上作為證據使用。您有權獲得律師的協助。如果您認為偵查過程中存在違法或侵犯人權的情形，可以向檢察官申請救濟。如有不明之處，請提問。',
-        es: 'A continuación le preguntaré cómo obtuvo este objeto y cómo llegó a sacarlo del país. Antes de ello, debo informarle de sus derechos. Tiene derecho a guardar silencio y no sufrirá ningún perjuicio por no declarar. Lo que declare podrá ser utilizado como prueba ante un tribunal. Tiene derecho a la asistencia de un abogado. Si considera que en la investigación se infringe la ley o se vulneran sus derechos humanos, puede solicitar amparo a un fiscal. Si algo no le queda claro, por favor pregunte.',
-        pt: 'Agora vou perguntar como você obteve este objeto e como veio a levá-lo para fora do país. Antes disso, devo informar você sobre os seus direitos. Você tem o direito de permanecer em silêncio e não sofrerá nenhum prejuízo por não responder. O que você declarar poderá ser usado como prova em juízo. Você tem direito à assistência de um advogado. Se considerar que a investigação viola a lei ou seus direitos humanos, pode requerer providências a um promotor. Se algo não estiver claro, por favor pergunte.',
+        es: 'A continuación le preguntaré cómo obtuvo este objeto y en qué circunstancias iba a sacarlo del país. Antes de ello, debo informarle de sus derechos. Tiene derecho a guardar silencio y no sufrirá ningún perjuicio por no declarar. Lo que declare podrá ser utilizado como prueba ante un tribunal. Tiene derecho a la asistencia de un abogado. Si considera que en la investigación se infringe la ley o se vulneran sus derechos humanos, puede solicitar a un fiscal que adopte medidas para remediarlo. Si algo no le queda claro, por favor pregunte.',
+        pt: 'Agora vou perguntar como você obteve este objeto e em que circunstâncias ia levá-lo para fora do país. Antes disso, devo informar você sobre os seus direitos. Você tem o direito de permanecer em silêncio e não sofrerá nenhum prejuízo por não responder. O que você declarar poderá ser usado como prova em juízo. Você tem direito à assistência de um advogado. Se considerar que a investigação viola a lei ou seus direitos humanos, pode requerer providências a um promotor. Se algo não estiver claro, por favor pergunte.',
         de: 'Ich werde Sie nun fragen, wie Sie diesen Gegenstand erworben haben und wie es dazu kam, dass Sie ihn außer Landes bringen wollten. Zuvor muss ich Sie über Ihre Rechte belehren. Sie haben das Recht, die Aussage zu verweigern, und Ihnen entsteht kein Nachteil, wenn Sie nicht aussagen. Ihre Aussage kann vor Gericht als Beweismittel verwendet werden. Sie haben das Recht auf den Beistand eines Verteidigers. Wenn Sie der Ansicht sind, dass bei der Ermittlung gegen Gesetze oder Ihre Menschenrechte verstoßen wird, können Sie bei einem Staatsanwalt Abhilfe beantragen. Fragen Sie bitte nach, wenn etwas unklar ist.',
-        fr: 'Je vais maintenant vous demander comment vous avez acquis cet objet et dans quelles circonstances vous alliez le sortir du pays. Auparavant, je dois vous informer de vos droits. Vous avez le droit de garder le silence et vous ne subirez aucun préjudice si vous ne répondez pas. Vos déclarations pourront être utilisées comme preuves devant un tribunal. Vous avez le droit à l\'assistance d\'un avocat. Si vous estimez que l\'enquête viole la loi ou vos droits fondamentaux, vous pouvez demander réparation à un procureur. Si quelque chose n\'est pas clair, n\'hésitez pas à poser des questions.'
+        fr: 'Je vais maintenant vous demander comment vous avez acquis cet objet et dans quelles circonstances vous alliez le sortir du pays. Auparavant, je dois vous informer de vos droits. Vous avez le droit de garder le silence et vous ne subirez aucun préjudice si vous ne répondez pas. Vos déclarations pourront être utilisées comme preuves devant un tribunal. Vous avez le droit à l\'assistance d\'un avocat. Si vous estimez que l\'enquête viole la loi ou vos droits fondamentaux, vous pouvez demander à un procureur de prendre des mesures pour y remédier. Si quelque chose n\'est pas clair, n\'hésitez pas à poser des questions.'
       },
       {
         id: 'await_police',
@@ -754,8 +769,8 @@ const groups = [
         ko: '임의제출에 앞서 다음 사항을 고지합니다. 귀하는 물품의 제출을 거부할 권리가 있으며, 제출 범위를 특정하여 제출할 수도 있습니다. 이해되지 않는 부분이 있으면 질문해 주십시오. 이 권리를 고지받고 이해하였다는 사실에 서명해 주십시오.',
         en: 'Before voluntary submission, you must be informed of the following: You have the right to refuse submission, and you may specify a limited scope of submission. If anything is unclear, please ask. Please sign to confirm that you have been informed of these rights and understand them.',
         ja: '任意提出に先立ち、以下をご案内いたします。お客様には物品の提出を拒否する権利があり、提出の範囲を特定して提出することもできます。ご不明な点があればご質問ください。これらの権利についてご案内を受け、理解された旨、ご署名をお願いいたします。',
-        zh: '在自愿提交之前，请您了解以下事项。您有权拒绝提交物品，也可以指定特定范围进行提交。如有不明之处，请提问。请您签字确认已收到并理解上述权利告知。',
-        zhTW: '在自願提交之前，請您瞭解以下事項。您有權拒絕提交物品，也可以指定特定範圍進行提交。如有不明之處，請提問。請您簽字確認已收到並理解上述權利告知。',
+        zh: '在自愿提交之前，现向您告知以下事项。您有权拒绝提交物品，也可以指定特定范围进行提交。如有不明之处，请提问。请您签字确认已收到并理解上述权利告知。',
+        zhTW: '在自願提交之前，現向您告知以下事項。您有權拒絕提交物品，也可以指定特定範圍進行提交。如有不明之處，請提問。請您簽字確認已收到並理解上述權利告知。',
         es: 'Antes de la entrega voluntaria, debo informarle de lo siguiente: usted tiene derecho a rechazar la entrega y puede limitar el alcance de lo que entrega. Si algo no le queda claro, por favor pregunte. Por favor, firme para confirmar que se le ha informado de estos derechos y que los ha comprendido.',
         pt: 'Antes da entrega voluntária, informamos o seguinte: você tem o direito de recusar a entrega e pode delimitar o alcance do que será entregue. Se algo não estiver claro, por favor pergunte. Por favor, assine para confirmar que recebeu a informação sobre esses direitos e que os compreendeu.',
         de: 'Vor der freiwilligen Übergabe sind Sie über Folgendes zu informieren: Sie haben das Recht, die Übergabe zu verweigern, und Sie können einen begrenzten Umfang der Übergabe festlegen. Fragen Sie bitte nach, wenn etwas unklar ist. Bitte unterschreiben Sie, um zu bestätigen, dass Sie über diese Rechte informiert wurden und sie verstanden haben.',
@@ -765,18 +780,18 @@ const groups = [
         id: 'submission_form',
         label: '임의제출서 작성',
         ko: '임의제출서를 작성해 주시기 바랍니다. 성명, 직업, 연락처, 주거 정보를 기재하시고, 제출 물품과 처분 의견을 표시한 후 서명해 주십시오.',
-        en: 'Please complete the Voluntary Submission form. Fill in your name, occupation, contact, and address; indicate the submitted item and your disposition preference; then sign.',
+        en: 'Please complete the Voluntary Submission form. Fill in your name, occupation, contact information, and residential address; indicate the submitted item and your disposition preference; then sign.',
         ja: '任意提出書をご作成ください。氏名、職業、連絡先、住所をご記入のうえ、提出物品と処分のご意向をご記載いただき、ご署名をお願いいたします。',
         zh: '请填写自愿提交书。请填写姓名、职业、联系方式、地址，并标明提交物品及处置意见，然后签字。',
         zhTW: '請填寫自願提交書。請填寫姓名、職業、聯絡方式、地址，並標明提交物品及處置意見，然後簽字。',
         es: 'Por favor, complete el formulario de entrega voluntaria. Indique su nombre, ocupación, datos de contacto y domicilio; señale el objeto entregado y su preferencia sobre la disposición del mismo; luego firme.',
         pt: 'Por favor, preencha o Termo de Entrega Voluntária. Informe seu nome, profissão, contato e endereço; indique o objeto entregue e sua preferência quanto à destinação; em seguida, assine.',
-        de: 'Bitte füllen Sie das Formular zur freiwilligen Übergabe aus. Tragen Sie Name, Beruf, Kontakt und Adresse ein, geben Sie den übergebenen Gegenstand und Ihre Verfügungsabsicht an und unterschreiben Sie dann.',
-        fr: 'Veuillez remplir le formulaire de remise volontaire. Indiquez votre nom, profession, coordonnées et adresse ; précisez l\'objet remis et votre intention de disposition ; puis signez.'
+        de: 'Bitte füllen Sie das Formular zur freiwilligen Übergabe aus. Tragen Sie Name, Beruf, Kontakt und Adresse ein, geben Sie den übergebenen Gegenstand und Ihren Wunsch hinsichtlich des weiteren Umgangs mit dem Gegenstand an und unterschreiben Sie dann.',
+        fr: 'Veuillez remplir le formulaire de remise volontaire. Indiquez votre nom, profession, coordonnées et adresse ; précisez l\'objet remis et votre souhait quant au sort de l\'objet ; puis signez.'
       },
       {
         id: 'submission_receipt',
-        label: '임의제출 목록 사본 교부',
+        label: '임의제출서 사본 교부',
         restricted: true,
         ko: '임의제출서는 2부 작성되며, 그중 한 부를 귀하의 보관용으로 교부해 드립니다. 한국 형사소송법 제219조 및 제129조에 따른 압수목록 교부 의무에 따른 것입니다.',
         en: 'The Voluntary Submission form is prepared in two copies, one of which will be provided to you for your records. This is in accordance with the obligation to deliver a seizure list under Articles 219 and 129 of the Korean Criminal Procedure Act.',
@@ -795,8 +810,8 @@ const groups = [
         ko: '임의제출서는 2부 작성되며, 그중 한 부를 귀하의 보관용으로 교부해 드립니다. 물품은 담당 수사관이 도착할 때까지 제가 보관하며, 한국 형사소송법에 따른 압수목록은 담당 수사관이 작성하여 교부합니다. 귀하께서 먼저 출국하시는 경우에는 알려 주신 연락처로 보내 드립니다.',
         en: 'The Voluntary Submission form is prepared in two copies, one of which will be provided to you for your records. I will keep the item in safe custody until the investigating officer arrives; the seizure list required under the Korean Criminal Procedure Act will be prepared and delivered by that officer. If you depart before then, it will be sent to the contact details you have provided.',
         ja: '任意提出書は2部作成され、うち1部をお客様の保管用としてお渡しいたします。物品は担当捜査官が到着するまで私が保管し、韓国刑事訴訟法に基づく押収目録は担当捜査官が作成してお渡しします。お客様が先に出国される場合は、お知らせいただいた連絡先へお送りいたします。',
-        zh: '自愿提交书一式两份，其中一份将交予您留存。在负责侦查的警官到达之前，物品由我保管；依据韩国《刑事诉讼法》应交付的扣押目录，将由该警官制作并交付。如您在此之前出境，我们将寄送至您提供的联系地址。',
-        zhTW: '自願提交書一式兩份，其中一份將交予您留存。在負責偵查的警官到達之前，物品由我保管；依據韓國《刑事訴訟法》應交付的扣押目錄，將由該警官製作並交付。如您在此之前出境，我們將寄送至您提供的聯絡地址。',
+        zh: '自愿提交书一式两份，其中一份将交予您留存。在负责本案的侦查人员到达之前，物品由我保管；依据韩国《刑事诉讼法》应交付的扣押目录，将由该侦查人员制作并交付。如您在此之前出境，我们将按您提供的联系方式寄送给您。',
+        zhTW: '自願提交書一式兩份，其中一份將交予您留存。在負責本案的偵查人員到達之前，物品由我保管；依據韓國《刑事訴訟法》應交付的扣押目錄，將由該偵查人員製作並交付。如您在此之前出境，我們將依您提供的聯絡方式寄送給您。',
         es: 'El formulario de entrega voluntaria se redacta por duplicado, y se le entregará una copia para sus registros. Yo custodiaré el objeto hasta que llegue el agente investigador; la lista de bienes incautados prevista en el Código de Procedimiento Penal de Corea será elaborada y entregada por dicho agente. Si usted sale del país antes, se le enviará a los datos de contacto que nos ha facilitado.',
         pt: 'O Termo de Entrega Voluntária é lavrado em duas vias, uma das quais será entregue a você para seus registros. Eu manterei o objeto sob guarda até a chegada do agente investigador; a lista de apreensão prevista no Código de Processo Penal da Coreia será lavrada e entregue por esse agente. Se você partir antes disso, ela será enviada para o contato que você informou.',
         de: 'Das Formular zur freiwilligen Übergabe wird in zwei Ausfertigungen erstellt, von denen Ihnen eine für Ihre Unterlagen ausgehändigt wird. Ich verwahre den Gegenstand, bis der zuständige Ermittlungsbeamte eintrifft; das nach der koreanischen Strafprozessordnung vorgeschriebene Beschlagnahmeverzeichnis wird von diesem Beamten erstellt und ausgehändigt. Sollten Sie vorher ausreisen, wird es Ihnen an die von Ihnen angegebenen Kontaktdaten zugesandt.',
@@ -807,10 +822,10 @@ const groups = [
         label: '임의제출 거부 — 제216조③ 압수 통보',
         restricted: true,
         ko: '귀하께서 임의제출을 거부하시는 경우, 본 물품에 대해서는 한국 형사소송법 제216조 제3항에 따라 영장 없이 압수 처분이 진행됩니다. 본 압수에 대해서는 한국 법원에 사후 영장이 청구됩니다. 신원·연락처를 확인해 주시면 귀하의 출국은 허용됩니다.',
-        en: 'If you refuse voluntary submission, the item will be seized without a warrant under Article 216(3) of the Korean Criminal Procedure Act. A post-seizure warrant will subsequently be requested from a Korean court. Once your identity and contact information are confirmed, your departure will be permitted.',
-        ja: '任意提出をお断りになる場合、本物品については韓国刑事訴訟法第216条第3項に基づき、令状なしで押収処分が行われます。本押収については韓国の裁判所に事後令状が請求されます。ご本人確認および連絡先のご提供をいただければ、ご出国は許可されます。',
-        zh: '若您拒绝自愿提交，本物品将依据韩国《刑事诉讼法》第216条第3项规定，无需令状予以扣押。该扣押将事后向韩国法院申请令状。在确认您的身份及联系方式后，将允许您出境。',
-        zhTW: '若您拒絕自願提交，本物品將依據韓國《刑事訴訟法》第216條第3項規定，無需令狀予以扣押。該扣押將事後向韓國法院申請令狀。在確認您的身分及聯絡方式後，將允許您出境。',
+        en: 'If you refuse voluntary submission, the item will be seized without a warrant under Article 216, Paragraph 3 of the Korean Criminal Procedure Act. A post-seizure warrant will subsequently be requested from a Korean court. Once your identity and contact information are confirmed, your departure will be permitted.',
+        ja: '任意提出をお断りになる場合、本物品については韓国刑事訴訟法第216条第3項に基づき、令状なしで押収処分が行われます。本押収については韓国の裁判所に事後令状が請求されます。ご本人の身元と連絡先を確認させていただければ、ご出国は許可されます。',
+        zh: '若您拒绝自愿提交，本物品将依据韩国《刑事诉讼法》第216条第3项规定，在没有令状的情况下予以扣押。该扣押将事后向韩国法院申请令状。在确认您的身份及联系方式后，将允许您出境。',
+        zhTW: '若您拒絕自願提交，本物品將依據韓國《刑事訴訟法》第216條第3項規定，在沒有令狀的情況下予以扣押。該扣押將事後向韓國法院申請令狀。在確認您的身分及聯絡方式後，將允許您出境。',
         es: 'Si usted rechaza la entrega voluntaria, el objeto será incautado sin orden judicial conforme al párrafo 3 del artículo 216 del Código de Procedimiento Penal de Corea. Posteriormente se solicitará una orden judicial a un tribunal coreano respecto de esta incautación. Una vez confirmados su identidad y sus datos de contacto, se permitirá su salida.',
         pt: 'Se você recusar a entrega voluntária, o objeto será apreendido sem mandado judicial, nos termos do parágrafo 3 do artigo 216 do Código de Processo Penal da Coreia. Um mandado será requerido posteriormente a um tribunal coreano em relação a esta apreensão. Uma vez confirmados sua identidade e seus dados de contato, sua partida será autorizada.',
         de: 'Bei Verweigerung der freiwilligen Übergabe wird der Gegenstand nach Artikel 216 Absatz 3 der koreanischen Strafprozessordnung ohne richterliche Anordnung beschlagnahmt. Für diese Beschlagnahme wird nachträglich ein gerichtlicher Beschluss bei einem koreanischen Gericht beantragt. Nach Bestätigung Ihrer Identität und Kontaktdaten ist Ihre Ausreise gestattet.',
@@ -820,27 +835,27 @@ const groups = [
         id: 'additional_docs',
         label: '추가 자료 협조',
         ko: '사건 처리를 위해 추가로 다음 자료를 협조해 주시기 바랍니다. 여권 사본, 연락처, 전자우편 주소, 거주지 주소, 그리고 물품 구입 영수증이 있다면 함께 제출 부탁드립니다.',
-        en: 'For case processing, please cooperate by providing the following: a copy of your passport, contact number, email address, residential address, and the purchase receipt of the item if available.',
+        en: 'For case processing, please cooperate by providing the following: a copy of your passport, contact details, email address, residential address, and the purchase receipt of the item if available.',
         ja: '事件処理のため、追加で以下のご協力をお願いいたします。旅券のコピー、連絡先、電子メールアドレス、ご住所、物品の購入領収書がある場合はあわせてご提出ください。',
-        zh: '为案件处理，请您额外配合提供以下资料：护照复印件、联系电话、电子邮箱、居住地址，以及如有物品购买凭证请一并提交。',
-        zhTW: '為案件處理，請您額外配合提供以下資料：護照影本、聯絡電話、電子郵件信箱、居住地址，以及如有物品購買憑證請一併提交。',
-        es: 'Para tramitar el caso, le solicitamos los siguientes datos: una copia de su pasaporte, número de contacto, correo electrónico, domicilio y, si dispone de él, el recibo de compra del objeto.',
-        pt: 'Para o processamento do caso, pedimos sua cooperação com os seguintes itens: cópia do passaporte, número de contato, endereço de e-mail, endereço residencial e, se disponível, o recibo de compra do objeto.',
-        de: 'Für die Fallbearbeitung bitten wir Sie um Mitwirkung durch Bereitstellung von Folgendem: einer Passkopie, Telefonnummer, E-Mail-Adresse, Wohnadresse und gegebenenfalls der Kaufquittung des Gegenstands.',
-        fr: 'Pour le traitement du dossier, nous vous demandons de coopérer en fournissant les éléments suivants : une copie de votre passeport, votre numéro de contact, adresse e-mail, adresse de résidence et le reçu d\'achat de l\'objet si disponible.'
+        zh: '为案件处理，请您额外配合提供以下资料：护照复印件、联系方式、电子邮箱、居住地址。如有该物品的购买收据，也请一并提交。',
+        zhTW: '為案件處理，請您額外配合提供以下資料：護照影本、聯絡方式、電子郵件信箱、居住地址。如有該物品的購買收據，也請一併提交。',
+        es: 'Para tramitar el caso, le solicitamos los siguientes datos: una copia de su pasaporte, datos de contacto, correo electrónico, domicilio y, si dispone de él, el recibo de compra del objeto.',
+        pt: 'Para o processamento do caso, pedimos sua cooperação com os seguintes itens: cópia do passaporte, dados de contato, endereço de e-mail, endereço residencial e, se disponível, o recibo de compra do objeto.',
+        de: 'Für die Fallbearbeitung bitten wir Sie um Mitwirkung durch Bereitstellung von Folgendem: einer Passkopie, Kontaktdaten, E-Mail-Adresse, Wohnadresse und gegebenenfalls der Kaufquittung des Gegenstands.',
+        fr: 'Pour le traitement du dossier, nous vous demandons de coopérer en fournissant les éléments suivants : une copie de votre passeport, vos coordonnées, votre adresse e-mail, votre adresse de résidence et le reçu d\'achat de l\'objet si disponible.'
       },
       {
         id: 'passport_photo',
         label: '여권 촬영 안내',
         ko: '여권 사본 확보를 위해 여권을 촬영하겠습니다. 협조 부탁드립니다.',
-        en: 'We will photograph your passport for our records. Please cooperate.',
+        en: 'We will photograph your passport to obtain a copy of it. Please cooperate.',
         ja: '旅券のコピー確保のため、旅券を撮影いたします。ご協力をお願いいたします。',
-        zh: '我们需要拍摄您的护照以便存档，请您配合。',
-        zhTW: '我們需要拍攝您的護照以便存檔，請您配合。',
-        es: 'Tomaremos una fotografía de su pasaporte para nuestros registros. Le solicitamos su cooperación.',
-        pt: 'Vamos fotografar seu passaporte para os nossos registros. Pedimos a sua cooperação.',
-        de: 'Wir werden Ihren Pass für unsere Unterlagen fotografieren. Wir bitten um Ihre Mitwirkung.',
-        fr: 'Nous allons photographier votre passeport pour nos archives. Nous vous remercions de votre coopération.'
+        zh: '我们需要拍摄您的护照以取得护照复印件，请您配合。',
+        zhTW: '我們需要拍攝您的護照以取得護照影本，請您配合。',
+        es: 'Tomaremos una fotografía de su pasaporte para obtener una copia. Le solicitamos su cooperación.',
+        pt: 'Vamos fotografar seu passaporte para obter uma cópia. Pedimos a sua cooperação.',
+        de: 'Wir werden Ihren Pass fotografieren, um eine Kopie zu erhalten. Wir bitten um Ihre Mitwirkung.',
+        fr: 'Nous allons photographier votre passeport afin d\'en obtenir une copie. Nous vous remercions de votre coopération.'
       },
       {
         id: 'judicial_notice',
@@ -859,11 +874,11 @@ const groups = [
         id: 'waiver_of_ownership',
         label: '소유권 포기서 작성',
         ko: '이 물품에 대한 소유권을 포기하시려면 소유권 포기서를 작성해 주시기 바랍니다. 본인의 자유로운 의사에 따른 결정이며, 작성 후에는 별도 절차가 필요하지 않습니다. 성명, 직업, 연락처, 주거 정보를 기재하고 서명해 주십시오.',
-        en: 'If you wish to relinquish ownership of this item, please complete the Waiver of Ownership form. This is a decision made by your own free will, and no further procedure is required after completion. Please fill in your name, occupation, contact, and address, then sign.',
+        en: 'If you wish to relinquish ownership of this item, please complete the Waiver of Ownership form. This is a decision made by your own free will, and no further procedure is required after completion. Please fill in your name, occupation, contact information, and residential address, then sign.',
         ja: 'この物品の所有権を放棄される場合は、所有権放棄書をご作成ください。ご本人の自由な意思に基づくご決定であり、作成後に追加の手続きは必要ございません。氏名、職業、連絡先、住所をご記入のうえ、ご署名をお願いいたします。',
         zh: '如您愿意放弃此物品的所有权，请填写所有权放弃书。这是您依自由意思作出的决定，填写后无需追加程序。请填写姓名、职业、联系方式、地址，然后签字。',
         zhTW: '如您願意放棄此物品的所有權，請填寫所有權放棄書。這是您依自由意思作出的決定，填寫後無需追加程序。請填寫姓名、職業、聯絡方式、地址，然後簽字。',
-        es: 'Si desea renunciar a la propiedad de este objeto, complete el formulario de renuncia a la propiedad. Es una decisión tomada por su libre voluntad y, una vez completada, no se requiere ningún otro trámite. Indique su nombre, ocupación, datos de contacto y domicilio, y luego firme.',
+        es: 'Si desea renunciar a la propiedad de este objeto, complete el formulario de renuncia a la propiedad. Es una decisión tomada por su libre voluntad y, una vez completado el formulario, no se requiere ningún otro trámite. Indique su nombre, ocupación, datos de contacto y domicilio, y luego firme.',
         pt: 'Se desejar renunciar à propriedade deste objeto, por favor preencha o Termo de Renúncia de Propriedade. Trata-se de uma decisão tomada por sua livre vontade e, após o preenchimento, nenhum procedimento adicional será necessário. Informe seu nome, profissão, contato e endereço e, em seguida, assine.',
         de: 'Wenn Sie auf das Eigentum an diesem Gegenstand verzichten möchten, füllen Sie bitte die Eigentumsverzichtserklärung aus. Dies ist eine Entscheidung aus Ihrem freien Willen, und nach dem Ausfüllen ist kein weiteres Verfahren erforderlich. Bitte tragen Sie Name, Beruf, Kontakt und Adresse ein und unterschreiben Sie.',
         fr: 'Si vous souhaitez renoncer à la propriété de cet objet, veuillez remplir la déclaration de renonciation à la propriété. Il s\'agit d\'une décision prise de votre libre volonté, et aucune procédure supplémentaire n\'est requise après l\'établissement. Veuillez indiquer votre nom, profession, coordonnées et adresse, puis signer.'
@@ -880,7 +895,7 @@ const groups = [
         id: 'noncoop_warning',
         label: '비협조 경고',
         ko: '여러 차례 위반 사항을 고지하였음에도 협조하지 않으실 경우, 형사소송법에 따라 현행범으로 체포될 수 있음을 알려드립니다. 협조 부탁드립니다.',
-        en: 'Despite repeated notifications of the violation, your continued non-cooperation may result in arrest as a flagrant offender under the Criminal Procedure Act. Your cooperation is requested.',
+        en: 'Despite repeated notifications of the violation, your continued non-cooperation may result in arrest as a flagrant offender — a person caught in the act — under the Criminal Procedure Act. Your cooperation is requested.',
         ja: '違反事項を繰り返しご案内したにもかかわらずご協力いただけない場合、刑事訴訟法に基づき現行犯として逮捕される可能性があることをお伝えいたします。ご協力をお願いいたします。',
         zh: '在多次告知违法事项后，如您继续不配合，根据《刑事诉讼法》，您可能作为现行犯被逮捕。请您配合。',
         zhTW: '在多次告知違法事項後，如您繼續不配合，根據《刑事訴訟法》，您可能作為現行犯被逮捕。請您配合。',
@@ -894,13 +909,13 @@ const groups = [
         label: '현행범 체포 고지',
         restricted: true,
         ko: '귀하를 「문화유산의 보존 및 활용에 관한 법률」 위반, 즉 일반동산문화유산을 허가 없이 국외로 반출하려 한 혐의로 현행범 체포합니다. 체포 이유는 위반 사실을 여러 차례 알렸음에도 신원 확인과 절차에 협조하지 않으셔서 도망하거나 증거를 없앨 우려가 있기 때문입니다. 귀하는 변호인을 선임할 수 있고, 진술을 거부할 수 있으며, 법원에 체포의 적법 여부에 대한 심사를 청구할 수 있습니다. 이 체포에 대해 하실 말씀이 있으면 지금 말씀해 주십시오.',
-        en: 'You are under arrest as a flagrant offender on suspicion of violating the Act on Conservation and Utilization of Cultural Heritage, namely attempting to take General Movable Cultural Heritage out of the country without permission. The reason for the arrest is that, despite repeated notice of the violation, you have not cooperated with identification and the required procedure, so there is a risk that you may flee or destroy evidence. You have the right to retain a lawyer, the right to remain silent, and the right to ask a court to review the legality of this arrest. If you have anything to say about this arrest, please say it now.',
+        en: 'You are under arrest as a flagrant offender — a person caught in the act — on suspicion of violating the Act on Conservation and Utilization of Cultural Heritage, namely attempting to take General Movable Cultural Heritage out of the country without permission. The reason for the arrest is that, despite repeated notice of the violation, you have not cooperated with identification and the required procedure, so there is a risk that you may flee or destroy evidence. You have the right to retain a lawyer, the right to remain silent, and the right to ask a court to review the legality of this arrest. If you have anything to say about this arrest, please say it now.',
         ja: 'お客様を「文化遺産の保存および活用に関する法律」違反、すなわち一般動産文化遺産を許可なく国外へ持ち出そうとした容疑で、現行犯として逮捕します。逮捕の理由は、違反事実を繰り返しお伝えしたにもかかわらず、身元確認と手続きにご協力いただけず、逃亡または証拠隠滅のおそれがあるためです。お客様には弁護人を選任する権利、供述を拒否する権利、および裁判所に逮捕の適法性の審査を請求する権利があります。この逮捕について申し述べたいことがあれば、今おっしゃってください。',
-        zh: '现以涉嫌违反《文化遗产的保存与活用相关法律》，即未经许可试图将一般动产文化遗产携带出境，对您实施现行犯逮捕。逮捕的理由是，在多次告知违法事实后，您仍不配合身份核实和相关程序，存在逃跑或毁灭证据的可能。您有权聘请律师，有权拒绝陈述，并有权向法院申请审查本次逮捕是否合法。如您对本次逮捕有任何申辩，请现在陈述。',
-        zhTW: '現以涉嫌違反《文化遺產的保存與活用相關法律》，即未經許可試圖將一般動產文化遺產攜帶出境，對您實施現行犯逮捕。逮捕的理由是，在多次告知違法事實後，您仍不配合身分核實和相關程序，有逃亡或湮滅證據之虞。您有權聘請律師，有權拒絕陳述，並有權向法院聲請審查本次逮捕是否合法。如您對本次逮捕有任何申辯，請現在陳述。',
+        zh: '现以涉嫌违反《文化遗产的保存与活用相关法律》，即未经许可试图将一般动产文化遗产携带出境，对您实施现行犯逮捕。逮捕的理由是，在多次告知违法事实后，您仍不配合身份核实和相关程序，存在逃跑或毁灭证据的可能。您有权聘请律师，有权拒绝陈述，并有权向法院申请审查本次逮捕是否合法。如您对本次逮捕有任何想说的话，请现在陈述。',
+        zhTW: '現以涉嫌違反《文化遺產的保存與活用相關法律》，即未經許可試圖將一般動產文化遺產攜帶出境，對您實施現行犯逮捕。逮捕的理由是，在多次告知違法事實後，您仍不配合身分核實和相關程序，有逃亡或湮滅證據之虞。您有權聘請律師，有權拒絕陳述，並有權向法院聲請審查本次逮捕是否合法。如您對本次逮捕有任何想說的話，請現在陳述。',
         es: 'Se procede a su detención en flagrancia por la presunta infracción de la Ley sobre la Conservación y la Utilización del Patrimonio Cultural, es decir, por intentar sacar del país un bien cultural mueble general sin autorización. El motivo de la detención es que, pese a habérsele notificado la infracción en varias ocasiones, no ha cooperado con la identificación ni con el procedimiento, por lo que existe riesgo de fuga o de destrucción de pruebas. Tiene derecho a designar un abogado, derecho a guardar silencio y derecho a solicitar a un tribunal que revise la legalidad de esta detención. Si tiene algo que alegar sobre esta detención, dígalo ahora.',
         pt: 'Dou-lhe voz de prisão em flagrante delito por suspeita de infração à Lei sobre a Conservação e a Utilização do Patrimônio Cultural, isto é, por tentar levar um bem cultural móvel geral para fora do país sem autorização. O motivo da prisão é que, apesar das repetidas notificações sobre a infração, você não cooperou com a identificação nem com o procedimento, havendo risco de fuga ou de destruição de provas. Você tem direito a constituir advogado, direito de permanecer em silêncio e direito de requerer ao tribunal a revisão da legalidade desta prisão. Se tiver algo a alegar sobre esta prisão, diga agora.',
-        de: 'Sie werden wegen des Verdachts eines Verstoßes gegen das Gesetz über die Erhaltung und Nutzung des Kulturerbes, nämlich des Versuchs, allgemeines bewegliches Kulturgut ohne Genehmigung außer Landes zu bringen, auf frischer Tat festgenommen. Grund der Festnahme ist, dass Sie trotz wiederholter Hinweise auf den Verstoß weder bei der Identitätsfeststellung noch beim Verfahren mitgewirkt haben und daher Flucht- oder Verdunkelungsgefahr besteht. Sie haben das Recht, einen Verteidiger zu bestellen, das Recht, die Aussage zu verweigern, und das Recht, bei einem Gericht die Überprüfung der Rechtmäßigkeit dieser Festnahme zu beantragen. Wenn Sie zu dieser Festnahme etwas vorbringen möchten, sagen Sie es bitte jetzt.',
+        de: 'Sie werden wegen des Verdachts eines Verstoßes gegen das Gesetz über die Erhaltung und Nutzung des Kulturerbes, nämlich des Versuchs, allgemeines bewegliches Kulturgut ohne Genehmigung außer Landes zu bringen, auf frischer Tat festgenommen. Grund der Festnahme ist, dass Sie trotz wiederholter Hinweise auf den Verstoß weder bei der Identitätsfeststellung noch beim Verfahren mitgewirkt haben und daher die Gefahr besteht, dass Sie fliehen oder Beweismittel vernichten. Sie haben das Recht, einen Verteidiger zu bestellen, das Recht, die Aussage zu verweigern, und das Recht, bei einem Gericht die Überprüfung der Rechtmäßigkeit dieser Festnahme zu beantragen. Wenn Sie zu dieser Festnahme etwas vorbringen möchten, sagen Sie es bitte jetzt.',
         fr: 'Je procède à votre arrestation en flagrant délit pour infraction présumée à la loi sur la conservation et l\'utilisation du patrimoine culturel, à savoir la tentative de sortir du pays un bien culturel mobilier général sans autorisation. Le motif de l\'arrestation est que, malgré des notifications répétées de l\'infraction, vous n\'avez coopéré ni à la vérification de votre identité ni à la procédure, de sorte qu\'il existe un risque de fuite ou de destruction de preuves. Vous avez le droit de désigner un avocat, le droit de garder le silence et le droit de demander à un tribunal de contrôler la légalité de cette arrestation. Si vous avez quelque chose à déclarer au sujet de cette arrestation, dites-le maintenant.'
       },
       {
@@ -921,46 +936,46 @@ const groups = [
   {
     id: 'return',
     title: '⑧ 감정관실 방문 — 반환·임시보관',
-    titleEn: 'Office Visit / Return',
+    titleEn: 'Office Visit — Return / Temporary Storage',
     items: [
       {
         id: 'return_to_owner',
         label: '물품 반환 안내',
         ko: '이 물품은 일반동산문화유산에 해당하여 국외 반출은 불허됩니다. 다만 물품은 반환해 드립니다. 한국 내 지인에게 맡기시거나 다른 보관 방법을 마련해 주시기 바랍니다.',
-        en: 'This item qualifies as General Movable Cultural Heritage; export is not permitted. However, the item will be returned to you. Please arrange to leave it with someone in Korea or find another storage solution.',
-        ja: 'この物品は韓国法上の文化財（一般動産文化遺産）に該当するため、国外搬出は許可されません。ただし、物品はご返却いたします。韓国内のお知り合いに預けるか、別の保管方法をご検討ください。',
-        zh: '此物品属于韩国法律所称的文物（一般动产文化遗产），不允许出境携带。但物品将退还给您。请您托付给韩国境内的熟人，或自行安排其他保管方式。',
-        zhTW: '此物品屬於韓國法律所稱的文物（一般動產文化遺產），不允許出境攜帶。但物品將退還給您。請您託付給韓國境內的熟人，或自行安排其他保管方式。',
-        es: 'Este objeto constituye un bien cultural mueble general; no se permite su exportación. No obstante, el objeto le será devuelto. Le rogamos que disponga dejarlo con alguien en Corea o que busque otra forma de custodia.',
-        pt: 'Este objeto se enquadra como bem cultural móvel geral; sua exportação não é permitida. No entanto, o objeto será devolvido a você. Por favor, providencie deixá-lo com alguém na Coreia ou encontre outra forma de guarda.',
-        de: 'Dieser Gegenstand gilt als allgemeines bewegliches Kulturgut; die Ausfuhr ist nicht gestattet. Der Gegenstand wird Ihnen jedoch zurückgegeben. Bitte hinterlassen Sie ihn bei jemandem in Korea oder finden Sie eine andere Aufbewahrungslösung.',
-        fr: 'Cet objet est qualifié de bien culturel mobilier général ; l\'exportation n\'est pas autorisée. Cependant, l\'objet vous sera restitué. Veuillez le confier à quelqu\'un en Corée ou trouver une autre solution de conservation.'
+        en: 'This item qualifies as General Movable Cultural Heritage; export is not permitted. However, the item will be returned to you. Please arrange to leave it with someone you know in Korea or find another storage solution.',
+        ja: 'この物品は一般動産文化遺産に該当するため、国外搬出は許可されません。ただし、物品はご返却いたします。韓国内のお知り合いに預けるか、別の保管方法をご検討ください。',
+        zh: '此物品属于一般动产文化遗产，不得携带出境。但物品将退还给您。请您托付给韩国境内的熟人，或自行安排其他保管方式。',
+        zhTW: '此物品屬於一般動產文化遺產，不得攜帶出境。但物品將退還給您。請您託付給韓國境內的熟人，或自行安排其他保管方式。',
+        es: 'Este objeto constituye un bien cultural mueble general; no se permite su exportación. No obstante, el objeto le será devuelto. Le rogamos que disponga dejarlo con una persona conocida en Corea o que busque otra forma de custodia.',
+        pt: 'Este objeto se enquadra como bem cultural móvel geral; sua exportação não é permitida. No entanto, o objeto será devolvido a você. Por favor, providencie deixá-lo com uma pessoa conhecida na Coreia ou encontre outra forma de guarda.',
+        de: 'Dieser Gegenstand gilt als allgemeines bewegliches Kulturgut; die Ausfuhr ist nicht gestattet. Der Gegenstand wird Ihnen jedoch zurückgegeben. Bitte hinterlassen Sie ihn bei einer Ihnen bekannten Person in Korea oder finden Sie eine andere Aufbewahrungslösung.',
+        fr: 'Cet objet est qualifié de bien culturel mobilier général ; l\'exportation n\'est pas autorisée. Cependant, l\'objet vous sera restitué. Veuillez le confier à une personne de votre connaissance en Corée ou trouver une autre solution de conservation.'
       },
       {
         id: 'temp_storage',
         label: '임시보관 옵션',
-        ko: '맡기실 곳이 없으시면 감정관실에서 임시 보관해 드릴 수 있습니다. 보관 기간은 최대 6개월이며, 이후 직접 방문하여 수령하셔야 합니다. 임시보관증을 발급해 드립니다.',
-        en: 'If you have no one to leave the item with, our appraisal office can store it temporarily. The maximum storage period is six months, and you must visit in person to retrieve it. A Temporary Storage Certificate will be issued.',
-        ja: 'お預け先がない場合、鑑定官室にて一時保管が可能です。保管期間は最大6か月で、その後ご本人が直接お越しいただき受領していただく必要があります。臨時保管証書を発行いたします。',
-        zh: '如您无人可托付，鉴定官室可临时为您保管。保管期限最长为6个月，届时您须本人亲自前来领取。我们将为您出具临时保管证。',
-        zhTW: '如您無人可託付，鑑定官室可臨時為您保管。保管期限最長為6個月，屆時您須本人親自前來領取。我們將為您出具臨時保管證。',
-        es: 'Si no tiene con quién dejarlo, nuestra oficina de peritaje puede custodiarlo temporalmente. El período máximo de custodia es de seis meses, y deberá presentarse en persona para recogerlo. Se le expedirá un certificado de depósito temporal.',
-        pt: 'Se não tiver com quem deixar o objeto, nosso escritório de perícia pode guardá-lo temporariamente. O prazo máximo de guarda é de seis meses, e você deverá comparecer pessoalmente para retirá-lo. Será emitido um certificado de guarda temporária.',
-        de: 'Wenn Sie niemanden haben, bei dem Sie den Gegenstand hinterlegen können, kann unser Begutachtungsbüro ihn vorübergehend aufbewahren. Die maximale Aufbewahrungsdauer beträgt sechs Monate, und Sie müssen persönlich erscheinen, um ihn abzuholen. Eine Bescheinigung über die vorübergehende Aufbewahrung wird ausgestellt.',
-        fr: 'Si vous n\'avez personne à qui confier l\'objet, notre bureau d\'expertise peut le conserver temporairement. La durée maximale de conservation est de six mois et vous devez vous présenter en personne pour le récupérer. Un certificat de conservation temporaire sera délivré.'
+        ko: '맡기실 곳이 없으시면 감정관실에서 임시 보관해 드릴 수 있습니다. 보관 기간은 최대 6개월이며, 이 기간 안에 직접 방문하여 수령하셔야 합니다. 임시보관증을 발급해 드립니다.',
+        en: 'If you have no one to leave the item with, our appraisal office can store it temporarily. The maximum storage period is six months, and you must visit in person within that period to retrieve it. A Temporary Storage Certificate will be issued.',
+        ja: 'お預け先がない場合、鑑定官室にて一時保管が可能です。保管期間は最大6か月で、この期間内にご本人に直接お越しいただき、お受け取りいただく必要があります。臨時保管証書を発行いたします。',
+        zh: '如您无人可托付，鉴定官室可临时为您保管。保管期限最长为6个月，您须在此期限内本人亲自前来领取。我们将为您出具临时保管证。',
+        zhTW: '如您無人可託付，鑑定官室可臨時為您保管。保管期限最長為6個月，您須在此期限內本人親自前來領取。我們將為您出具臨時保管證。',
+        es: 'Si no tiene con quién dejarlo, nuestra oficina de peritaje puede custodiarlo temporalmente. El período máximo de custodia es de seis meses, y deberá presentarse en persona dentro de ese plazo para recogerlo. Se le expedirá un certificado de depósito temporal.',
+        pt: 'Se não tiver com quem deixar o objeto, nosso escritório de perícia pode guardá-lo temporariamente. O prazo máximo de guarda é de seis meses, e você deverá comparecer pessoalmente dentro desse prazo para retirá-lo. Será emitido um certificado de guarda temporária.',
+        de: 'Wenn Sie niemanden haben, bei dem Sie den Gegenstand hinterlegen können, kann unser Begutachtungsbüro ihn vorübergehend aufbewahren. Die maximale Aufbewahrungsdauer beträgt sechs Monate, und Sie müssen innerhalb dieser Frist persönlich erscheinen, um ihn abzuholen. Eine Bescheinigung über die vorübergehende Aufbewahrung wird ausgestellt.',
+        fr: 'Si vous n\'avez personne à qui confier l\'objet, notre bureau d\'expertise peut le conserver temporairement. La durée maximale de conservation est de six mois et vous devez vous présenter en personne dans ce délai pour le récupérer. Un certificat de conservation temporaire sera délivré.'
       },
       {
         id: 'temp_storage_notice',
         label: '임시보관 후 유의 사항',
         ko: '임시 보관 기간 내 직접 회수하시더라도 국외 반출은 여전히 불가합니다. 또한 보관 기간(최대 6개월) 내 회수하지 않으실 경우, 사전 통고 후 임의 처분될 수 있음을 안내드립니다.',
-        en: 'Please note that even if you retrieve the item within the storage period, its export remains prohibited. Furthermore, if the item is not retrieved within the storage period (maximum six months), it may be disposed of at the office\'s discretion after prior notice.',
+        en: 'Please note that even if you retrieve the item in person within the storage period, its export remains prohibited. Furthermore, if the item is not retrieved within the storage period (maximum six months), it may be disposed of at the office\'s discretion after prior notice.',
         ja: '一時保管期間内にご本人が回収されましても、国外搬出は依然として不可能です。また、保管期間（最大6か月）内に回収されない場合は、事前のご通知のうえ、当室の判断により処分される可能性があることをご案内いたします。',
         zh: '请您知悉，即使在临时保管期间内您本人前来领取，物品仍然不得出境。此外，如在保管期间（最长6个月）内未予领取，可能在事先通知后由鉴定官室自行处置。',
         zhTW: '請您知悉，即使在臨時保管期間內您本人前來領取，物品仍然不得出境。此外，如在保管期間（最長6個月）內未予領取，可能在事先通知後由鑑定官室自行處置。',
-        es: 'Tenga en cuenta que, aunque recoja el objeto dentro del período de custodia, su exportación seguirá estando prohibida. Además, si el objeto no se recoge dentro del período de custodia (máximo seis meses), podrá disponerse de él a criterio de la oficina, previa notificación.',
-        pt: 'Observe que, mesmo que você retire o objeto dentro do prazo de guarda, sua exportação continuará proibida. Além disso, se o objeto não for retirado dentro do prazo de guarda (máximo de seis meses), ele poderá ser destinado a critério do escritório, mediante notificação prévia.',
-        de: 'Bitte beachten Sie, dass auch bei einer Abholung innerhalb der Aufbewahrungsfrist die Ausfuhr weiterhin untersagt bleibt. Wird der Gegenstand nicht innerhalb der Aufbewahrungsfrist (höchstens sechs Monate) abgeholt, kann er nach vorheriger Benachrichtigung nach Ermessen des Büros verwertet werden.',
-        fr: 'Veuillez noter que même si vous récupérez l\'objet pendant la période de conservation, son exportation reste interdite. De plus, si l\'objet n\'est pas récupéré dans le délai de conservation (six mois maximum), il pourra en être disposé à la discrétion du bureau, après notification préalable.'
+        es: 'Tenga en cuenta que, aunque recoja personalmente el objeto dentro del período de custodia, su exportación seguirá estando prohibida. Además, si el objeto no se recoge dentro del período de custodia (máximo seis meses), podrá disponerse de él a criterio de la oficina, previa notificación.',
+        pt: 'Observe que, mesmo que você retire pessoalmente o objeto dentro do prazo de guarda, sua exportação continuará proibida. Além disso, se o objeto não for retirado dentro do prazo de guarda (máximo de seis meses), ele poderá ser destinado a critério do escritório, mediante notificação prévia.',
+        de: 'Bitte beachten Sie, dass auch bei einer persönlichen Abholung innerhalb der Aufbewahrungsfrist die Ausfuhr weiterhin untersagt bleibt. Wird der Gegenstand nicht innerhalb der Aufbewahrungsfrist (höchstens sechs Monate) abgeholt, kann das Büro nach vorheriger Benachrichtigung nach eigenem Ermessen über ihn verfügen.',
+        fr: 'Veuillez noter que même si vous récupérez l\'objet en personne pendant la période de conservation, son exportation reste interdite. De plus, si l\'objet n\'est pas récupéré dans le délai de conservation (six mois maximum), il pourra en être disposé à la discrétion du bureau, après notification préalable.'
       }
     ]
   },
@@ -986,14 +1001,14 @@ const groups = [
         id: 'specialist_appraisal',
         label: '전문분야 정밀 감정 필요',
         ko: '전문 분야 감정위원의 정밀한 감정이 필요한 사안입니다. 국외 반출을 잠시 보류해 주시거나, 한국에 두고 출국하실 경우 감정관실에 임시 보관 후 추가 감정 결과를 통지해 드리겠습니다.',
-        en: 'This case requires a detailed appraisal by a specialist appraiser in the relevant field. Please either postpone your export, or, if you leave the item in Korea, our office can store it temporarily and notify you of the appraisal result.',
+        en: 'This case requires a detailed appraisal by a specialist appraiser in the relevant field. Please either postpone taking the item out of the country, or, if you leave Korea without the item, our office will store it temporarily and notify you of the result of the additional appraisal.',
         ja: '専門分野の鑑定委員による精密な鑑定が必要な事案でございます。国外搬出をしばらく見合わせていただくか、韓国にお預けのうえ出国される場合は、鑑定官室にて一時保管後、追加鑑定の結果をお知らせいたします。',
-        zh: '此案件需要专业领域鉴定委员进行精密鉴定。请您暂缓出境，或者如选择将物品留在韩国后出境，鉴定官室将临时保管，并在追加鉴定后通知您结果。',
-        zhTW: '此案件需要專業領域鑑定委員進行精密鑑定。請您暫緩出境，或者如選擇將物品留在韓國後出境，鑑定官室將臨時保管，並在追加鑑定後通知您結果。',
-        es: 'Este caso requiere un peritaje detallado por parte de un perito especializado en la materia. Le rogamos que aplace su exportación o, si deja el objeto en Corea, nuestra oficina podrá custodiarlo temporalmente y notificarle el resultado del peritaje.',
-        pt: 'Este caso requer uma perícia minuciosa por um perito especializado na área. Por favor, adie a exportação ou, caso deixe o objeto na Coreia ao partir, nosso escritório poderá guardá-lo temporariamente e notificar você do resultado da perícia complementar.',
-        de: 'Dieser Fall erfordert eine eingehende Begutachtung durch einen Sachverständigen des betreffenden Fachgebiets. Bitte verschieben Sie die Ausfuhr, oder wenn Sie den Gegenstand in Korea zurücklassen, kann unser Büro ihn vorübergehend aufbewahren und Sie über das Begutachtungsergebnis informieren.',
-        fr: 'Ce cas nécessite une expertise approfondie par un expert spécialiste du domaine concerné. Veuillez soit reporter votre exportation, soit, si vous laissez l\'objet en Corée, notre bureau peut le conserver temporairement et vous notifier le résultat de l\'expertise.'
+        zh: '此案件需要专业领域鉴定委员进行精密鉴定。请您暂缓将该物品携带出境；如您选择将物品留在韩国后出境，鉴定官室将临时保管，并在追加鉴定后通知您结果。',
+        zhTW: '此案件需要專業領域鑑定委員進行精密鑑定。請您暫緩將該物品攜帶出境；如您選擇將物品留在韓國後出境，鑑定官室將臨時保管，並在追加鑑定後通知您結果。',
+        es: 'Este caso requiere un peritaje detallado por parte de una persona especializada en el peritaje de la materia. Le rogamos que aplace su exportación o, si sale de Corea dejando aquí el objeto, nuestra oficina lo custodiará temporalmente y le notificará el resultado del peritaje adicional.',
+        pt: 'Este caso requer uma perícia minuciosa por uma pessoa especializada na perícia da área. Por favor, adie a exportação ou, caso deixe o objeto na Coreia ao partir, nosso escritório poderá guardá-lo temporariamente e notificar você do resultado da perícia complementar.',
+        de: 'Dieser Fall erfordert eine eingehende Begutachtung durch eine sachverständige Fachkraft des betreffenden Fachgebiets. Bitte verschieben Sie die Ausfuhr; wenn Sie ohne den Gegenstand aus Korea ausreisen, bewahrt unser Büro ihn vorübergehend auf und informiert Sie über das Ergebnis der weiteren Begutachtung.',
+        fr: 'Ce cas nécessite une expertise approfondie par une personne spécialisée dans l\'expertise du domaine concerné. Veuillez reporter l\'exportation ; si vous quittez la Corée en y laissant l\'objet, notre bureau le conservera temporairement et vous notifiera le résultat de l\'expertise complémentaire.'
       }
     ]
   },
@@ -1006,14 +1021,14 @@ const groups = [
         id: 'heritage_criteria',
         label: '일반동산문화유산이란',
         ko: '일반동산문화유산은 역사적·예술적 또는 학술적 가치가 있고, 보존 상태가 양호하며, 1945년 이전에 제작된 물품을 말합니다. 회화·조각·도자기·전적·민속자료 등이 그 대상입니다.',
-        en: 'General Movable Cultural Heritage refers to items of historical, artistic, or academic value that are well-preserved and made before 1945 — such as paintings, sculptures, ceramics, old books, and folk materials.',
+        en: 'General Movable Cultural Heritage refers to items of historical, artistic, or academic value that are well-preserved and made in or before 1945 — such as paintings, sculptures, ceramics, old books, and folk materials.',
         ja: '一般動産文化遺産（韓国法上の文化財）とは、歴史的・芸術的または学術的価値があり、保存状態が良好で、1945年以前に制作された物品をいいます。絵画・彫刻・陶磁器・典籍・民俗資料などが対象です。',
-        zh: '一般动产文化遗产（韩国法律所称的文物）是指具有历史、艺术或学术价值，保存状态良好，且制作于1945年以前的物品，如绘画、雕塑、陶瓷、古籍、民俗资料等。',
-        zhTW: '一般動產文化遺產（韓國法律所稱的文物）是指具有歷史、藝術或學術價值，保存狀態良好，且製作於1945年以前的物品，如繪畫、雕塑、陶瓷、古籍、民俗資料等。',
-        es: 'Un bien cultural mueble general es un objeto de valor histórico, artístico o académico, en buen estado de conservación y elaborado antes de 1945, como pinturas, esculturas, cerámicas, libros antiguos y materiales etnográficos.',
-        pt: 'Um bem cultural móvel geral é um objeto de valor histórico, artístico ou acadêmico, em bom estado de conservação e produzido antes de 1945 — como pinturas, esculturas, cerâmicas, livros antigos e materiais etnográficos.',
-        de: 'Allgemeines bewegliches Kulturgut bezeichnet gut erhaltene Gegenstände von historischem, künstlerischem oder wissenschaftlichem Wert, die vor 1945 hergestellt wurden — etwa Gemälde, Skulpturen, Keramik, alte Bücher und volkskundliche Objekte.',
-        fr: 'Le bien culturel mobilier général désigne des objets bien conservés ayant une valeur historique, artistique ou académique, et fabriqués avant 1945 — peintures, sculptures, céramiques, livres anciens, objets folkloriques, etc.'
+        zh: '一般动产文化遗产（韩国法律所称的文物）是指具有历史、艺术或学术价值，保存状态良好，且制作于1945年及以前的物品，如绘画、雕塑、陶瓷、古籍、民俗资料等。',
+        zhTW: '一般動產文化遺產（韓國法律所稱的文物）是指具有歷史、藝術或學術價值，保存狀態良好，且製作於1945年及以前的物品，如繪畫、雕塑、陶瓷、古籍、民俗資料等。',
+        es: 'Un bien cultural mueble general es un objeto de valor histórico, artístico o académico, en buen estado de conservación y elaborado en 1945 o antes, como pinturas, esculturas, cerámicas, libros antiguos y materiales etnográficos.',
+        pt: 'Um bem cultural móvel geral é um objeto de valor histórico, artístico ou acadêmico, em bom estado de conservação e produzido em 1945 ou antes — como pinturas, esculturas, cerâmicas, livros antigos e materiais etnográficos.',
+        de: 'Allgemeines bewegliches Kulturgut bezeichnet gut erhaltene Gegenstände von historischem, künstlerischem oder wissenschaftlichem Wert, die 1945 oder früher hergestellt wurden — etwa Gemälde, Skulpturen, Keramik, alte Bücher und volkskundliche Objekte.',
+        fr: 'Le bien culturel mobilier général désigne des objets bien conservés ayant une valeur historique, artistique ou académique, et fabriqués en 1945 ou avant — notamment des peintures, des sculptures, des céramiques, des livres anciens et des objets folkloriques.'
       },
       {
         id: 'heritage_age_note',
@@ -1023,10 +1038,10 @@ const groups = [
         ja: '古いというだけで文化財になるわけではありません。歴史的・芸術的または学術的価値が認められる必要があり、該当の可否は鑑定委員が物品ごとに判断します。',
         zh: '物品仅仅年代久远并不足以成为文物。还须被认定具有历史、艺术或学术价值，是否属于文物由鉴定委员逐件判断。',
         zhTW: '物品僅僅年代久遠並不足以成為文物。還須被認定具有歷史、藝術或學術價值，是否屬於文物由鑑定委員逐件判斷。',
-        es: 'La antigüedad por sí sola no convierte un objeto en bien cultural. Debe además tener un valor histórico, artístico o académico reconocido, y cada objeto es evaluado individualmente por un perito.',
-        pt: 'A antiguidade, por si só, não torna um objeto bem cultural. É preciso também que se reconheça nele valor histórico, artístico ou acadêmico, e cada objeto é avaliado individualmente por um perito.',
-        de: 'Ein hohes Alter allein macht einen Gegenstand noch nicht zu Kulturgut. Er muss zudem einen anerkannten historischen, künstlerischen oder wissenschaftlichen Wert besitzen, und jeder Gegenstand wird einzeln von einem Sachverständigen beurteilt.',
-        fr: 'L\'ancienneté seule ne suffit pas à faire d\'un objet un bien culturel. Il doit également présenter une valeur historique, artistique ou académique reconnue, et chaque objet est évalué individuellement par un expert.'
+        es: 'La antigüedad por sí sola no convierte un objeto en bien cultural. Debe además tener un valor histórico, artístico o académico reconocido, y cada objeto es evaluado individualmente por una persona especializada en peritaje.',
+        pt: 'A antiguidade, por si só, não torna um objeto bem cultural. É preciso também que se reconheça nele valor histórico, artístico ou acadêmico, e cada objeto é avaliado individualmente por uma pessoa especializada em perícia.',
+        de: 'Ein hohes Alter allein macht einen Gegenstand noch nicht zu Kulturgut. Er muss zudem einen anerkannten historischen, künstlerischen oder wissenschaftlichen Wert besitzen, und jeder Gegenstand wird einzeln von einer sachverständigen Fachkraft beurteilt.',
+        fr: 'L\'ancienneté seule ne suffit pas à faire d\'un objet un bien culturel. Il doit également présenter une valeur historique, artistique ou académique reconnue, et chaque objet est évalué individuellement par une personne spécialisée dans l\'expertise.'
       },
       {
         id: 'natural_history_criteria',
@@ -1038,7 +1053,7 @@ const groups = [
         zhTW: '化石、礦物、隕石等自然史標本，不論其形成年代，均依據學術或觀賞價值及稀有性等標準判斷是否屬於一般動產文化遺產。此物品已依據上述標準進行鑑定。',
         es: 'Las muestras de historia natural, como fósiles, minerales y meteoritos, se evalúan como bien cultural mueble general con independencia de su fecha de formación, según su valor académico o estético y su rareza. Este objeto ha sido peritado conforme a esos criterios.',
         pt: 'Espécimes de história natural, como fósseis, minerais e meteoritos, são avaliados quanto à condição de bem cultural móvel geral independentemente da época de formação, com base em seu valor acadêmico ou estético e em sua raridade. Este objeto foi periciado segundo esses critérios.',
-        de: 'Naturkundliche Objekte wie Fossilien, Mineralien und Meteoriten werden unabhängig vom Entstehungszeitpunkt anhand ihres wissenschaftlichen oder ästhetischen Werts und ihrer Seltenheit auf den Status als bewegliches Kulturgut geprüft. Dieser Gegenstand wurde nach diesen Kriterien begutachtet.',
+        de: 'Naturkundliche Objekte wie Fossilien, Mineralien und Meteoriten werden unabhängig vom Entstehungszeitpunkt anhand ihres wissenschaftlichen oder ästhetischen Werts und ihrer Seltenheit auf den Status als allgemeines bewegliches Kulturgut geprüft. Dieser Gegenstand wurde nach diesen Kriterien begutachtet.',
         fr: 'Les spécimens d\'histoire naturelle tels que fossiles, minéraux et météorites sont évalués au regard du statut de bien culturel mobilier général indépendamment de leur date de formation, sur la base de leur valeur scientifique ou esthétique et de leur rareté. Cet objet a été expertisé selon ces critères.'
       },
       {
@@ -1058,14 +1073,14 @@ const groups = [
         id: 'heritage_export_method',
         label: '일반동산문화유산 반출 방법',
         ko: '일반동산문화유산은 「문화유산법」 제60조에 따라 국외 반출이 원칙적으로 금지됩니다. 박물관 등이 국외 전시나 조사·연구 등 국제 문화교류를 목적으로 국가유산청장의 사전 허가를 받은 경우에만 예외적으로 반출할 수 있으며, 개인 소장품으로는 반출하실 수 없습니다.',
-        en: 'Under Article 60 of the Korean Cultural Heritage Act, the export of General Movable Cultural Heritage is prohibited in principle. It may be exported only as an exception, when a museum or similar institution obtains prior permission from the Korea Heritage Service for international cultural exchange such as overseas exhibition or research. It cannot be exported as personal property.',
-        ja: '一般動産文化遺産（韓国法上の文化財）は、韓国「文化遺産法」第60条により、国外への搬出が原則として禁止されています。博物館などが国外展示や調査・研究といった国際文化交流を目的として国家遺産庁長の事前許可を受けた場合に限り例外的に搬出でき、個人の所蔵品としては搬出できません。',
-        zh: '根据韩国《文化遗产法》第60条，一般动产文化遗产（韩国法律所称的文物）原则上禁止出境。仅当博物馆等机构以海外展览、调查研究等国际文化交流为目的，事先取得国家遗产厅长许可时，方可例外携带出境；个人收藏品不可携带出境。',
-        zhTW: '根據韓國《文化遺產法》第60條，一般動產文化遺產（韓國法律所稱的文物）原則上禁止出境。僅當博物館等機構以海外展覽、調查研究等國際文化交流為目的，事先取得國家遺產廳長許可時，方可例外攜帶出境；個人收藏品不可攜帶出境。',
-        es: 'Conforme al artículo 60 de la Ley de Patrimonio Cultural de Corea, la exportación de un bien cultural mueble general está prohibida en principio. Solo puede exportarse de manera excepcional cuando un museo u otra institución obtiene una autorización previa del Servicio del Patrimonio de Corea con fines de intercambio cultural internacional, como exposiciones o investigaciones en el extranjero. No puede exportarse como objeto de propiedad personal.',
-        pt: 'Nos termos do artigo 60 da Lei do Patrimônio Cultural da Coreia, a exportação de bem cultural móvel geral é proibida em princípio. Ela só é permitida, em caráter excepcional, quando um museu ou instituição semelhante obtém autorização prévia do Serviço do Patrimônio da Coreia para fins de intercâmbio cultural internacional, como exposições ou pesquisas no exterior. O objeto não pode ser exportado como bem pessoal.',
-        de: 'Gemäß Artikel 60 des koreanischen Kulturerbegesetzes ist die Ausfuhr von allgemeinem beweglichem Kulturgut grundsätzlich verboten. Nur ausnahmsweise darf es ausgeführt werden, wenn ein Museum oder eine ähnliche Einrichtung zuvor eine Genehmigung des Korea Heritage Service für den internationalen Kulturaustausch wie Ausstellungen oder Forschung im Ausland einholt. Als persönliches Eigentum kann es nicht ausgeführt werden.',
-        fr: 'En vertu de l\'article 60 de la loi coréenne sur le patrimoine culturel, l\'exportation d\'un bien culturel mobilier général est en principe interdite. Elle n\'est possible qu\'à titre exceptionnel, lorsqu\'un musée ou un établissement similaire obtient au préalable l\'autorisation du Service du Patrimoine Coréen à des fins d\'échange culturel international, telles qu\'une exposition ou une recherche à l\'étranger. Il ne peut être exporté en tant que bien personnel.'
+        en: 'Under Article 60 of the Korean Cultural Heritage Act, the export of General Movable Cultural Heritage is prohibited in principle. It may be exported only as an exception, when a museum or similar institution obtains prior permission from the Administrator of the Korea Heritage Service for international cultural exchange such as overseas exhibition or research. It cannot be exported as personal property.',
+        ja: '一般動産文化遺産は、韓国「文化遺産法」第60条により、国外への搬出が原則として禁止されています。博物館などが国外展示や調査・研究といった国際文化交流を目的として国家遺産庁長の事前許可を受けた場合に限り例外的に搬出でき、個人の所蔵品としては搬出できません。',
+        zh: '根据韩国《文化遗产法》第60条，一般动产文化遗产原则上禁止出境。仅当博物馆等机构以海外展览、调查研究等国际文化交流为目的，事先取得国家遗产厅长许可时，方可例外携带出境；个人收藏品不可携带出境。',
+        zhTW: '根據韓國《文化遺產法》第60條，一般動產文化遺產原則上禁止出境。僅當博物館等機構以海外展覽、調查研究等國際文化交流為目的，事先取得國家遺產廳長許可時，方可例外攜帶出境；個人收藏品不可攜帶出境。',
+        es: 'Conforme al artículo 60 de la Ley de Patrimonio Cultural de Corea, la exportación de un bien cultural mueble general está prohibida en principio. Solo puede exportarse de manera excepcional cuando un museo u otra institución obtiene una autorización previa de la dirección del Servicio del Patrimonio de Corea con fines de intercambio cultural internacional, como exposiciones o investigaciones en el extranjero. No puede exportarse como objeto de propiedad personal.',
+        pt: 'Nos termos do artigo 60 da Lei do Patrimônio Cultural da Coreia, a exportação de bem cultural móvel geral é proibida em princípio. Ela só é permitida, em caráter excepcional, quando um museu ou instituição semelhante obtém autorização prévia da direção do Serviço do Patrimônio da Coreia para fins de intercâmbio cultural internacional, como exposições ou pesquisas no exterior. O objeto não pode ser exportado como bem pessoal.',
+        de: 'Gemäß Artikel 60 des koreanischen Kulturerbegesetzes ist die Ausfuhr von allgemeinem beweglichem Kulturgut grundsätzlich verboten. Nur ausnahmsweise darf es ausgeführt werden, wenn ein Museum oder eine ähnliche Einrichtung zuvor eine Genehmigung der Leitung des Korea Heritage Service für den internationalen Kulturaustausch wie Ausstellungen oder Forschung im Ausland einholt. Als persönliches Eigentum kann es nicht ausgeführt werden.',
+        fr: 'En vertu de l\'article 60 de la loi coréenne sur le patrimoine culturel, l\'exportation d\'un bien culturel mobilier général est en principe interdite. Elle n\'est possible qu\'à titre exceptionnel, lorsqu\'un musée ou un établissement similaire obtient au préalable l\'autorisation de la direction du Service du Patrimoine Coréen à des fins d\'échange culturel international, telles qu\'une exposition ou une recherche à l\'étranger. Il ne peut être exporté en tant que bien personnel.'
       }
     ]
   },
@@ -1106,8 +1121,8 @@ const groups = [
         ko: '포장을 풀어서 보여주시겠습니까?',
         en: 'Could you unwrap it and show us the item?',
         ja: '包装を開けて中の物品をお見せいただけますか。',
-        zh: '请您打开包装并展示物品。',
-        zhTW: '請您打開包裝並展示物品。',
+        zh: '可以请您打开包装，让我们看一下物品吗？',
+        zhTW: '可以請您打開包裝，讓我們看一下物品嗎？',
         es: '¿Podría desenvolverlo y mostrarnos el objeto?',
         pt: 'Poderia, por favor, abrir a embalagem e nos mostrar o objeto?',
         de: 'Könnten Sie es bitte auspacken und uns den Gegenstand zeigen?',
@@ -1143,14 +1158,14 @@ const groups = [
         id: 'future_application_info',
         label: '사전 확인 신청 안내',
         ko: '참고로 안내드립니다. 본 물품과 같이 문화유산으로 오인될 수 있는 동산은 「문화유산법」 제60조에 따라 국외 반출 전 비문화유산 확인 신청이 의무 사항입니다. 다음 반출 시에는 출국 당일 물품과 항공권을 지참하여 감정관실을 방문하시거나, 반출 3일 전(화물·우편의 경우 4일 전)까지 국가유산청 홈페이지에서 사전예약 감정을 신청하실 수 있습니다.',
-        en: 'For your reference: items that may be mistaken for cultural heritage, like the present one, are subject to a mandatory pre-export confirmation under Article 60 of the Korean Cultural Heritage Act. For future exports, you may either visit the Appraisal Office on the day of departure with the item and your airline ticket, or apply online for advance appraisal through the Korea Heritage Service website at least 3 days in advance (4 days for cargo or postal shipment).',
-        ja: 'ご参考までにご案内いたします。本物品のように文化財と誤認される可能性のある動産は、韓国「文化遺産法」第60条により、国外搬出前に非文化財確認申請が義務付けられています。次回の搬出時には、出国当日に物品とご搭乗券をお持ちのうえ鑑定官室にお越しいただくか、搬出3日前（貨物・郵便の場合は4日前）までに国家遺産庁ホームページから事前予約鑑定をお申し込みいただけます。',
-        zh: '仅供参考。如本物品这样可能被误认为文化遗产的动产，根据韩国《文化遗产法》第60条规定，出境前必须申请非文物确认。下次出境时，您可以在出境当天携带物品和机票前往鉴定官室，或在出境3天前（货物、邮寄为4天前）通过国家遗产厅官网申请预约鉴定。',
-        zhTW: '僅供參考。如本物品這樣可能被誤認為文化遺產的動產，根據韓國《文化遺產法》第60條規定，出境前必須申請非文物確認。下次出境時，您可以在出境當天攜帶物品和機票前往鑑定官室，或在出境3天前（貨物、郵寄為4天前）透過國家遺產廳官網申請預約鑑定。',
-        es: 'Para su información: los objetos que pueden confundirse con un bien cultural, como el presente, están sujetos a una confirmación obligatoria antes de su exportación, conforme al artículo 60 de la Ley de Patrimonio Cultural de Corea. Para futuras exportaciones, puede acudir a la Oficina de Peritaje el día de su salida con el objeto y su billete de avión, o solicitar en línea un peritaje anticipado en el sitio web del Servicio del Patrimonio de Corea con al menos 3 días de antelación (4 días para carga o envíos postales).',
+        en: 'For your reference: for items that may be mistaken for cultural heritage, like the present one, Article 60 of the Korean Cultural Heritage Act requires you to apply, before export, for confirmation that the item is not cultural heritage. For future exports, you may either visit the Appraisal Office on the day of departure with the item and your airline ticket, or apply online for advance appraisal through the Korea Heritage Service website at least 3 days in advance (4 days for cargo or postal shipment).',
+        ja: 'ご参考までにご案内いたします。本物品のように文化財と誤認される可能性のある動産は、韓国「文化遺産法」第60条により、国外搬出前に非文化財確認申請が義務付けられています。次回の搬出時には、出国当日に物品と航空券をお持ちのうえ鑑定官室にお越しいただくか、搬出3日前（貨物・郵便の場合は4日前）までに国家遺産庁ホームページから事前予約鑑定をお申し込みいただけます。',
+        zh: '仅供参考。如本物品这样可能被误认为文化遗产的动产，根据韩国《文化遗产法》第60条规定，出境前必须申请非文物确认。下次出境时，您可以在出境当天携带物品和机票前往鉴定官室，或最迟于物品出境3天前（货物、邮寄为4天前）通过国家遗产厅官网申请预约鉴定。',
+        zhTW: '僅供參考。如本物品這樣可能被誤認為文化遺產的動產，根據韓國《文化遺產法》第60條規定，出境前必須申請非文物確認。下次出境時，您可以在出境當天攜帶物品和機票前往鑑定官室，或最遲於物品出境3天前（貨物、郵寄為4天前）透過國家遺產廳官網申請預約鑑定。',
+        es: 'Para su información: los objetos que pueden confundirse con un bien cultural, como el presente, requieren obligatoriamente, antes de su exportación, solicitar la confirmación de que no constituyen un bien cultural, conforme al artículo 60 de la Ley de Patrimonio Cultural de Corea. Para futuras exportaciones, puede acudir a la Oficina de Peritaje el día de su salida con el objeto y su billete de avión, o solicitar en línea un peritaje anticipado en el sitio web del Servicio del Patrimonio de Corea con al menos 3 días de antelación (4 días para carga o envíos postales).',
         pt: 'Para sua informação: objetos que podem ser confundidos com bens culturais, como este, estão sujeitos, antes da exportação, à solicitação obrigatória de confirmação de que não constituem bem cultural, nos termos do artigo 60 da Lei do Patrimônio Cultural da Coreia. Em futuras exportações, você poderá comparecer ao Escritório de Perícia no dia da partida, com o objeto e a passagem aérea, ou solicitar a perícia com reserva antecipada no site do Serviço do Patrimônio da Coreia com pelo menos 3 dias de antecedência (4 dias para carga ou remessa postal).',
-        de: 'Zur Information: Gegenstände, die wie der vorliegende mit Kulturgut verwechselt werden könnten, unterliegen gemäß Artikel 60 des koreanischen Kulturerbegesetzes vor der Ausfuhr einer obligatorischen Bestätigung als Nicht-Kulturgut. Für künftige Ausfuhren können Sie entweder am Ausreisetag das Begutachtungsbüro mit dem Gegenstand und Ihrem Flugticket aufsuchen oder spätestens 3 Tage vor der Ausfuhr (bei Fracht und Postsendungen 4 Tage) eine Online-Voranmeldung über die Website des Korea Heritage Service vornehmen.',
-        fr: 'Pour votre information : les objets pouvant être confondus avec un bien culturel, comme le présent objet, sont soumis à une confirmation préalable obligatoire avant exportation, conformément à l\'article 60 de la loi coréenne sur le patrimoine culturel. Lors de futures exportations, vous pourrez soit vous rendre au bureau d\'expertise le jour de votre départ avec l\'objet et votre billet d\'avion, soit demander une expertise par réservation préalable sur le site du Service du Patrimoine Coréen au moins 3 jours avant l\'exportation (4 jours pour le fret ou l\'envoi postal).'
+        de: 'Zur Information: Für Gegenstände, die wie der vorliegende mit Kulturgut verwechselt werden könnten, muss gemäß Artikel 60 des koreanischen Kulturerbegesetzes vor der Ausfuhr die Bestätigung als Nicht-Kulturgut beantragt werden. Für künftige Ausfuhren können Sie entweder am Ausreisetag das Begutachtungsbüro mit dem Gegenstand und Ihrem Flugticket aufsuchen oder spätestens 3 Tage vor der Ausfuhr (bei Fracht und Postsendungen 4 Tage) eine Online-Voranmeldung über die Website des Korea Heritage Service vornehmen.',
+        fr: 'Pour votre information : les objets pouvant être confondus avec un bien culturel, comme le présent objet, doivent obligatoirement faire l\'objet, avant exportation, d\'une demande de confirmation qu\'il ne s\'agit pas d\'un bien culturel, conformément à l\'article 60 de la loi coréenne sur le patrimoine culturel. Lors de futures exportations, vous pourrez soit vous rendre au bureau d\'expertise le jour de votre départ avec l\'objet et votre billet d\'avion, soit demander une expertise par réservation préalable sur le site du Service du Patrimoine Coréen au moins 3 jours avant l\'exportation (4 jours pour le fret ou l\'envoi postal).'
       },
       {
         id: 'thank_you',
@@ -1186,8 +1201,8 @@ const PLAYING_LABEL = 'Playing...';
 const voicePrefs = {
   en:   ['en-US', 'en-GB', 'en'],
   ja:   ['ja-JP', 'ja'],
-  zh:   ['zh-CN', 'zh-Hans', 'cmn-Hans', 'cmn-CN', 'cmn', 'zh-TW', 'zh'],
-  zhTW: ['zh-TW', 'cmn-Hant-TW', 'cmn-TW', 'zh-Hant', 'cmn-Hant', 'zh-CN', 'zh-Hans', 'cmn', 'zh'],
+  zh:   ['zh-CN', 'zh-Hans', 'cmn-Hans', 'cmn-CN', 'cmn', 'zh-TW', 'zh', 'yue'],
+  zhTW: ['zh-TW', 'cmn-Hant-TW', 'cmn-TW', 'zh-Hant', 'cmn-Hant', 'zh-CN', 'zh-Hans', 'cmn', 'zh', 'yue'],
   de:   ['de-DE', 'de'],
   fr:   ['fr-FR', 'fr'],
   es:   ['es-MX', 'es-US', 'es-419', 'es-ES', 'es'],
@@ -1197,7 +1212,8 @@ const voicePrefs = {
 // ===== 음성 로딩 (브라우저 호환성: 삼성 인터넷 등에서 명시적 voice 할당 필요) =====
 function loadVoices() {
   if (!('speechSynthesis' in window)) return;
-  availableVoices = window.speechSynthesis.getVoices();
+  const v = window.speechSynthesis.getVoices();
+  if (v && v.length) availableVoices = v;   // 빈 목록으로 덮어쓰지 않는다
 }
 
 if ('speechSynthesis' in window) {
@@ -1214,13 +1230,20 @@ if ('speechSynthesis' in window) {
 }
 
 function findBestVoice(appLang) {
-  if (availableVoices.length === 0) loadVoices();
+  // 음성 목록이 일부만 먼저 들어오는 기기가 있어, 고를 때마다 다시 읽는다
+  loadVoices();
   if (availableVoices.length === 0) return null;
 
   const prefs = voicePrefs[appLang] || [langMap[appLang] || appLang];
-  const norm = v => v.lang.replace(/_/g, '-').toLowerCase();
+  const norm = v => String(v.lang || '').replace(/_/g, '-').toLowerCase();
   const isChinese = (appLang === 'zh' || appLang === 'zhTW');
-  const cantonese = v => /^(zh-hk|zh-mo|yue)/.test(norm(v));
+  // 홍콩·마카오(zh-HK, zh-Hant-HK …)와 yue는 대개 광둥어 음성이다
+  const cantonese = v => /^(yue|zh-(han[st]-)?(hk|mo))/.test(norm(v));
+  // 오프라인이면 기기에 들어 있는 음성을 먼저 본다 (네트워크 음성은 소리가 나지 않는다)
+  const offline = navigator.onLine === false;
+  const order = pool => offline
+    ? pool.filter(v => v.localService !== false).concat(pool.filter(v => v.localService === false))
+    : pool;
 
   // 선호 순서대로: 정확 일치 → 접두 일치 (예: pt → pt-BR 정확, pt-BR-x-…, pt-PT, pt* 순)
   const pick = pool => {
@@ -1233,9 +1256,10 @@ function findBestVoice(appLang) {
     }
     return null;
   };
-  if (!isChinese) return pick(availableVoices);
+  const all = order(availableVoices);
+  if (!isChinese) return pick(all);
   // 중국어: 광둥어 음성을 뺀 목록에서 먼저 찾고, 그래도 없을 때만 광둥어를 허용
-  return pick(availableVoices.filter(v => !cantonese(v))) || pick(availableVoices);
+  return pick(all.filter(v => !cantonese(v))) || pick(all);
 }
 
 // ===== 벌(화면 색) — 다섯 벌 가운데 청과 적만 쓴다 =====
@@ -1250,33 +1274,36 @@ function applyTheme(id) {
 }
 
 // ===== UI 빌드 =====
+const msgButtons = {};   // 문구 id → 목록 단추
+const COND_TEXT = { restricted: '특사경 한정', conditional: '특사경 부재 시' };
+function condOf(item) { return item.restricted ? 'restricted' : (item.conditional ? 'conditional' : ''); }
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
 function buildButtons() {
   const panel = document.getElementById('buttonPanel');
   groups.forEach((group, gi) => {
-    const groupEl = document.createElement('div');
-    groupEl.className = 'group' + (group.warning ? ' warning' : '');
-    groupEl.innerHTML = `
-      <div class="group-header">
-        <div class="group-title">${group.title}</div>
-        <div class="group-title-en">${group.titleEn}</div>
-      </div>
-      <div class="group-buttons" id="grp-${group.id}"></div>
-    `;
+    const groupEl = el('div', 'group' + (group.warning ? ' warning' : ''));
+    const head = el('div', 'group-header');
+    head.append(el('div', 'group-title', group.title), el('div', 'group-title-en', group.titleEn));
+    const grpBtns = el('div', 'group-buttons');
+    grpBtns.id = 'grp-' + group.id;
+    groupEl.append(head, grpBtns);
     panel.appendChild(groupEl);
-    const grpBtns = groupEl.querySelector(`#grp-${group.id}`);
     group.items.forEach((item, ii) => {
-      const btn = document.createElement('button');
-      btn.className = 'msg-btn';
+      const btn = el('button', 'msg-btn');
+      btn.type = 'button';
       btn.dataset.msgId = item.id;
       btn.setAttribute('aria-pressed', 'false');
-      const badges = [];
-      if (item.restricted) badges.push('<span class="h-tag tag-restricted">특사경 한정</span>');
-      if (item.conditional) badges.push('<span class="h-tag tag-conditional">특사경 부재 시</span>');
-      btn.innerHTML = `
-        <span class="msg-num">${gi + 1}.${ii + 1}</span>
-        <span>${item.label}${badges.join('')}</span>
-      `;
+      const name = el('span', '', item.label);
+      if (item.restricted) name.appendChild(el('span', 'h-tag tag-restricted', COND_TEXT.restricted));
+      if (item.conditional) name.appendChild(el('span', 'h-tag tag-conditional', COND_TEXT.conditional));
+      btn.append(el('span', 'msg-num', `${gi + 1}.${ii + 1}`), name);
       btn.addEventListener('click', () => selectMessage(item, group, gi + 1, ii + 1));
+      msgButtons[item.id] = btn;
       grpBtns.appendChild(btn);
     });
   });
@@ -1290,7 +1317,7 @@ function selectMessage(item, group, gi, ii) {
     b.classList.remove('active');
     b.setAttribute('aria-pressed', 'false');
   });
-  const activeBtn = document.querySelector(`.msg-btn[data-msg-id="${item.id}"]`);
+  const activeBtn = msgButtons[item.id];
   activeBtn.classList.add('active');
   activeBtn.setAttribute('aria-pressed', 'true');
 
@@ -1311,7 +1338,7 @@ function selectMessage(item, group, gi, ii) {
 
   // 모바일에서는 메시지 선택 시 디스플레이 패널로 자동 스크롤
   // (고정 상단바 높이를 빼고 즉시 이동 — 모션을 두지 않으므로 부드러운 스크롤 없음)
-  if (window.innerWidth < 880) {
+  if (window.innerWidth <= 880) {   // CSS의 휴대폰 배치(max-width: 880px)와 같은 경계
     setTimeout(() => {
       const panel = document.querySelector('.display-panel');
       const bar = document.querySelector('.topbar');
@@ -1352,18 +1379,37 @@ function fitPanelFont() {
   el.style.fontSize = lo + 'px';
 }
 
-// 음성 미지원 안내 — 패널과 전체화면 양쪽에 동기 표시
+// 음성 안내 — 패널(위원용, 한국어)과 전체화면(여행객도 보므로 고른 언어) 양쪽에 함께 표시
 const VOICE_NOTICE = {
   lang: '이 언어 음성이 기기에 설치되어 있지 않습니다. 텍스트는 정상 표시됩니다. (안드로이드: 설정 → 일반 → TTS → Google 엔진 선택 후 언어 데이터 다운로드)',
-  browser: '이 브라우저는 음성 출력을 지원하지 않습니다. 텍스트는 정상 표시됩니다. 음성이 필요하면 크롬·엣지·사파리로 열어 주십시오.'
+  browser: '이 브라우저는 음성 출력을 지원하지 않습니다. 텍스트는 정상 표시됩니다. 음성이 필요하면 크롬·엣지·사파리로 열어 주십시오.',
+  error: '음성이 중간에 끊겼습니다. 끝까지 읽히지 않았을 수 있으니 다시 재생하거나 화면의 글을 보여 주십시오.'
+};
+const SHOW_VOICE = {
+  en: 'Audio is not available — please read the text.',
+  ja: '音声は再生できません。画面の文章をお読みください。',
+  zh: '无法播放语音，请阅读屏幕上的文字。',
+  zhTW: '無法播放語音，請閱讀螢幕上的文字。',
+  de: 'Keine Sprachausgabe verfügbar – bitte lesen Sie den Text.',
+  fr: 'Audio indisponible — veuillez lire le texte.',
+  es: 'Audio no disponible: por favor, lea el texto.',
+  pt: 'Áudio indisponível — por favor, leia o texto.'
 };
 function setVoiceNotice(on, kind) {
   const a = document.getElementById('voiceNotice');
   const b = document.getElementById('showVoice');
   const t = document.getElementById('voiceNoticeText');
-  if (t && on) t.textContent = VOICE_NOTICE[kind] || VOICE_NOTICE.lang;
-  if (a) a.classList.toggle('show', on);
-  if (b) b.classList.toggle('show', on);
+  const h = document.getElementById('voiceNoticeHead');
+  if (on) {
+    if (t) t.textContent = VOICE_NOTICE[kind] || VOICE_NOTICE.lang;
+    if (h) h.textContent = kind === 'error' ? '음성 끊김:' : '음성 미지원:';
+    if (b) { b.textContent = SHOW_VOICE[currentLang] || SHOW_VOICE.en; b.lang = langMap[currentLang] || 'en'; }
+  }
+  const changed = !!a && a.classList.contains('show') !== !!on;
+  if (a) a.classList.toggle('show', !!on);
+  if (b) b.classList.toggle('show', !!on);
+  // 안내가 나타나거나 사라지면 멘트가 쓸 자리가 달라진다 — 글씨 크기를 다시 맞춘다
+  if (changed) { fitPanelFont(); if (typeof fitShowFont === 'function') fitShowFont(); }
 }
 
 // 언어 전환 — 상단 토글과 표지 인사말이 같은 경로를 쓴다
@@ -1375,10 +1421,10 @@ function setLanguage(lang) {
     b.classList.toggle('on', on);   // 고른 언어 칸
     b.setAttribute('aria-pressed', on);
   });
+  stopAudio();
+  setVoiceNotice(false);   // 다음 재생 시도 때 다시 판단 (글씨 맞춤보다 먼저 치운다)
   updateDisplayLanguage();
   if (showOverlay && !showOverlay.hidden) renderShow();
-  stopAudio();
-  setVoiceNotice(false);   // 다음 재생 시도 때 다시 판단
 }
 
 document.getElementById('langToggle').addEventListener('click', e => {
@@ -1399,6 +1445,9 @@ function goHome() {
   document.getElementById('displayContent').style.display = 'none';
   document.getElementById('displayEmpty').style.display = '';
   window.scrollTo(0, 0);
+  // 방금 누른 단추가 사라지므로 초점을 고른 언어의 인사말로 옮긴다 (키보드·화면 낭독기)
+  const g = document.querySelector('.greet-btn.on');
+  if (g) g.focus({ preventScroll: true });
 }
 document.getElementById('homeBtn').addEventListener('click', goHome);
 
@@ -1413,25 +1462,49 @@ function nextOf(msg) {
   const k = all.findIndex(m => m.item.id === msg.item.id);
   return k >= 0 && k + 1 < all.length ? all[k + 1] : null;
 }
+// 전체화면은 여행객이 보는 화면이라 멘트 이름을 싣지 않는다. 위원이 이름을 확인하지 못한 채 넘기면 안 되는 자리에서는
+// 전체화면의 '다음'을 잠근다 — 닫고 목록에서 고른다. (패널의 '다음'은 이름과 사용 조건을 보여 주므로 잠그지 않는다)
+//  · 사용 조건(특사경 한정·특사경 부재 시)이 붙은 멘트로 들어갈 때 (같은 조건끼리 이어지는 것은 허용)
+//  · 경고 묶음(⑦)으로 들어가거나 나올 때
+//  · 앞 멘트와 갈리는 다른 판정(branch)으로 갈 때
+function canShowNext(cur, nx) {
+  if (!cur || !nx) return false;
+  const c = condOf(nx.item);
+  if (c && c !== condOf(cur.item)) return false;
+  if (!!nx.group.warning !== !!cur.group.warning) return false;
+  if (nx.item.branch) return false;
+  return true;
+}
 function updateMsgNav() {
   const nx = currentMsg ? nextOf(currentMsg) : null;
   const num = nx ? `${nx.gi}.${nx.ii}` : '';
-  // 패널과 전체화면의 '다음' 버튼을 함께 갱신
-  [['nextBtn', 'nextNum'], ['showNextBtn', 'showNextNum']].forEach(([b, n]) => {
-    document.getElementById(b).disabled = !nx;
-    document.getElementById(n).textContent = num;
-  });
+  // 패널 — 넘어갈 멘트의 번호·이름·사용 조건
+  document.getElementById('nextBtn').disabled = !nx;
+  document.getElementById('nextNum').textContent = num;
+  document.getElementById('nextLabel').textContent = nx ? nx.item.label : '멘트';
+  const tag = document.getElementById('nextTag');
+  const c = nx ? condOf(nx.item) : '';
+  tag.hidden = !c;
+  tag.textContent = c ? COND_TEXT[c] : '';
+  // 전체화면 — 번호만. 이름을 확인해야 하는 자리에서는 잠근다
+  const ok = canShowNext(currentMsg, nx);
+  const sb = document.getElementById('showNextBtn');
+  sb.disabled = !ok;
+  sb.setAttribute('aria-label', !nx ? '다음 멘트 없음' : (ok ? '다음 멘트 · Next' : '다음 멘트는 닫고 목록에서 고르십시오'));
+  document.getElementById('showNextNum').textContent = num;
 }
 function goNext() {
   const nx = currentMsg && nextOf(currentMsg);
-  if (nx) selectMessage(nx.item, nx.group, nx.gi, nx.ii);
+  if (!nx) return;
+  if (showOverlay && !showOverlay.hidden && !canShowNext(currentMsg, nx)) return;
+  selectMessage(nx.item, nx.group, nx.gi, nx.ii);
 }
 document.getElementById('nextBtn').addEventListener('click', goNext);
 document.getElementById('showNextBtn').addEventListener('click', goNext);
 document.getElementById('toListBtn').addEventListener('click', () => {
   // 방금 고른 멘트 버튼이 화면 가운데 오도록 즉시 이동 (모션을 두지 않으므로 부드러운 스크롤 없음)
   const b = document.querySelector('.msg-btn.active');
-  if (b) b.scrollIntoView({ block: 'center' });
+  if (b) { b.scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); }
 });
 
 // ===== 표지: 8개 언어 인사말 — 여행객이 자기 언어를 가리키거나 눌러 선택 =====
@@ -1454,6 +1527,8 @@ function buildGreetings() {
     b.className = 'greet-btn' + (g.lang === currentLang ? ' on' : '');
     b.dataset.lang = g.lang;
     b.setAttribute('aria-pressed', g.lang === currentLang);
+    b.type = 'button';
+    b.lang = langMap[g.lang];   // 인사말과 언어 이름 모두 그 언어로 읽힌다
     const w = document.createElement('span');
     w.className = 'greet-word';
     w.lang = langMap[g.lang];
@@ -1472,7 +1547,7 @@ function buildGreetings() {
 // 2) 짧은 문장은 한도 안에서 이어 붙이고, 한도를 넘는 문장만 다시 나눈다.
 // 3) 긴 문장은 균등 분할 지점에 가까운 쉼표·쌍점에서 끊고, 없으면 전치사·접속사 앞 공백에서 끊는다.
 //    ("…Criminal Procedure | Act", "Art. | 60"처럼 구·이름 한가운데서 끊기지 않게)
-// hard: 조각 최대 길이. soft: 문장 하나가 통째로 들어가면 허용하는 길이(라틴 문자만 여유를 둔다).
+// hard: 조각의 권장 길이(짧은 문장을 이어 붙이는 한도). soft: 조각의 상한 — 문장 하나가 통째로 들어가면 허용하는 길이(라틴 문자만 여유를 둔다).
 const TTS_ABBR = /(?:^|[\s(])(?:Art|Arts|art|arts|Nr|No|no|bzw|ggf|usw|inkl|z|B|etc|p|ej|núm|n|Dr|Sr|Sra|M|Mme|vs)\.$/;
 // 조각의 첫 단어로 오면 자연스러운 말(전치사·접속사·관사) — 그 앞에서 끊는다. 조각의 끝 단어로는 피한다.
 const TTS_JOINERS = new Set(('and or but of for to in on at by with under from that which who as than if when until before after the a an ' +
@@ -1510,10 +1585,18 @@ function splitSentences(text) {
   return out;
 }
 
+// 유니코드 속성(\p{…})을 모르는 구형 브라우저에서는 정규식을 글자 그대로 쓰면 스크립트 전체가 멈춘다.
+// 그래서 만들 수 있을 때만 쓰고, 안 되면 라틴 문자 범위로 대신한다.
+let RE_UPPER, RE_NONLETTER;
+try { RE_UPPER = new RegExp('^\\p{Lu}', 'u'); RE_NONLETTER = new RegExp('[^\\p{L}]', 'gu'); }
+catch (e) { RE_UPPER = /^[A-ZÀ-ÖØ-Þ]/; RE_NONLETTER = /[^A-Za-zÀ-ÖØ-öø-ÿ]/g; }
 function splitLong(sentence, hard, soft) {
   const pieces = [];
-  const cap = w => /^\p{Lu}/u.test(w);
-  const bare = w => w.toLowerCase().replace(/[^\p{L}]/gu, '');
+  const cap = w => RE_UPPER.test(w);
+  const bare = w => w.toLowerCase().replace(RE_NONLETTER, '');
+  const count = (str, ch) => str.split(ch).length - 1;
+  // 괄호 안(법령명과 조문 인용 등)에서는 끊지 않는다 — "(Cultural Heritage Act, | Articles 60 and 90)"
+  const inParen = cut => { const head = rest.slice(0, cut); return count(head, '(') > count(head, ')') || count(head, '（') > count(head, '）'); };
   let rest = sentence;
   while (rest.length > soft) {
     const n = Math.ceil(rest.length / hard);
@@ -1524,7 +1607,7 @@ function splitLong(sentence, hard, soft) {
     const punct = /[、，；：]|[,;:](?=\s)|\s[—–]\s/g;
     while ((m = punct.exec(rest)) !== null) {
       const cut = m.index + m[0].trimEnd().length;
-      if (cut < lo || cut > Math.min(soft, rest.length - 12)) continue;
+      if (cut < lo || cut > Math.min(soft, rest.length - 12) || inParen(cut)) continue;
       const score = Math.abs(cut - target);
       if (score < bestScore) { bestScore = score; best = cut; }
     }
@@ -1544,6 +1627,7 @@ function splitLong(sentence, hard, soft) {
         if (/\.$/.test(prev) || /^\d/.test(next) || /\d$/.test(prev)) score += hard;            // "Art. | 60", "3 | days"
         if (cap(prev) && (cap(next) || (TTS_JOINERS.has(bare(next)) && cap(after)))) score += hard * 0.7;   // 이름 한가운데
         if (/^\(/.test(prev)) score += hard * 0.7;                                               // "(Loi | sur…"
+        if (inParen(cut)) score += hard * 2;                                                     // 괄호 안은 마지막 수단
         if (/^\(/.test(next)) score -= hard * 0.4;                                               // 괄호 앞은 좋은 자리
         if (score < bestScore) { bestScore = score; best = cut; }
       }
@@ -1590,65 +1674,106 @@ function setPlaying(on) {
 let utteranceQueue = [];   // 재생 중 utterance 참조 유지 — 크롬의 GC로 인한 중단·onend 미발화 방지
 let speakTimer = null;     // cancel() 직후의 speak()를 무시하는 엔진(iOS 등) 대비 지연 타이머
 let playGen = 0;           // 재생 세대 번호 — 취소된 이전 재생의 늦은 onerror/onend가 새 재생 표시를 끄지 않게 함
+let synthDirty = false;    // 지난 재생이 오류·무응답으로 끝남 — 다음 재생 전에 엔진을 비운다
+let watchTimer = null;     // 재생 표시 감시 — 엔진이 말없이 멈춘 경우 표시를 풀어 준다
+let voiceRetry = 0;        // 음성 목록 재확인 횟수
+
+// 진행 중이던 재생을 정리한다. flush가 참이면 엔진의 대기열도 비운다(cancel).
+function resetPlayback(flush) {
+  playGen++;   // 진행 중이던 재생의 늦은 콜백 무효화
+  if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
+  if (watchTimer) { clearInterval(watchTimer); watchTimer = null; }
+  utteranceQueue = [];
+  if (flush && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+  setPlaying(false);
+}
 
 function playAudio() {
   if (!currentMsg) return;
-  stopAudio();
-  if (!('speechSynthesis' in window)) {
+  const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+  // 엔진이 실제로 말하는 중이거나 지난 재생이 비정상으로 끝났을 때만 비운다.
+  // 쉬고 있을 때는 비우지 않고 누른 그 자리에서 곧바로 말한다 — 사용자 조작에 바로 이어진 발화만 받는 기기(iOS 등) 대응
+  const busy = !!synth && (synth.speaking || synth.pending || !!speakTimer || synthDirty);
+  resetPlayback(busy);
+  synthDirty = false;
+  if (!synth) {
     setVoiceNotice(true, 'browser');   // 대화상자 대신 화면 안내 — 응대 흐름을 끊지 않는다
     return;
   }
   const text = currentMsg.item[currentLang] || currentMsg.item.en;
   const targetLang = langMap[currentLang];
-  const gen = ++playGen;
+  const gen = playGen;
 
   // voice 판정 — 모든 조각에 동일 적용 (브라우저 자동 선택 우회, 삼성 인터넷 등 호환)
   const voice = findBestVoice(currentLang);
-  if (voice) {
-    setVoiceNotice(false);
-  } else if (availableVoices.length === 0) {
-    // 음성 목록 미수신(일부 안드로이드 WebView): 엔진 내부 처리 가능 → 시도
-    setVoiceNotice(false);
-  } else {
+  if (!voice && availableVoices.length > 0) {
+    // 음성 목록이 일부만 먼저 들어온 기기일 수 있다 — 잠깐 뒤 한 번 더 찾아보고, 그래도 없을 때만 안내한다
+    if (voiceRetry < 1) {
+      voiceRetry++;
+      setPlaying(true);
+      speakTimer = setTimeout(() => { speakTimer = null; if (gen === playGen) playAudio(); }, 350);
+      return;
+    }
+    voiceRetry = 0;
     // 해당 언어 음성 없음 → 엉뚱한 음성으로 읽지 않고 안내만 표시 (텍스트는 화면에 그대로)
     setVoiceNotice(true, 'lang');
     console.warn('[TTS] No voice for', targetLang,
       '— available:', availableVoices.map(v => v.lang).join(', ') || '(none)');
     return;
   }
+  voiceRetry = 0;
+  // 음성 목록 미수신(일부 안드로이드 WebView)이면 voice 없이 시도 — 엔진이 내부에서 처리할 수 있다
+  setVoiceNotice(false);
 
   // CJK(중국어·일본어)는 글자당 발화 시간이 라틴 문자의 약 2배라 더 짧게 끊고, 여유 길이도 두지 않는다.
   const cjk = (currentLang === 'ja' || currentLang === 'zh' || currentLang === 'zhTW');
   const chunks = cjk ? chunkText(text, 65) : chunkText(text, 130, 170);
   setPlaying(true);   // onstart가 늦거나 안 오는 기기 대비, 탭 즉시 낙관적 표시
 
-  // cancel() 직후 곧바로 speak()하면 무시되는 기기가 있어 잠시 뒤에 큐에 적재한다
-  speakTimer = setTimeout(() => {
+  const start = () => {
     speakTimer = null;
+    let beat = Date.now();   // 엔진이 살아 있다는 마지막 신호
     utteranceQueue = chunks.map((chunk, idx) => {
       const u = new SpeechSynthesisUtterance(chunk);
-      u.lang = targetLang;
+      // 대신 고른 음성(pt-PT, 대륙 보통화 등)이면 그 음성의 언어 태그로 맞춘다
+      u.lang = (voice && voice.lang) ? voice.lang.replace(/_/g, '-') : targetLang;
       u.rate = 0.9;
       u.pitch = 1.0;
       u.volume = 1.0;
       if (voice) u.voice = voice;
-      if (idx === chunks.length - 1) {
-        u.onend = () => { if (gen !== playGen) return; utteranceQueue = []; setPlaying(false); };
-      }
-      u.onerror = () => { if (gen === playGen) setPlaying(false); };
+      u.onstart = () => { if (gen === playGen) beat = Date.now(); };
+      u.onboundary = () => { if (gen === playGen) beat = Date.now(); };
+      u.onend = () => {
+        if (gen !== playGen) return;
+        beat = Date.now();
+        if (idx === chunks.length - 1) resetPlayback(false);   // 끝까지 읽음
+      };
+      u.onerror = () => {
+        if (gen !== playGen) return;
+        // 한 조각이 실패하면 뒤 조각만 이어 읽히지 않게 전부 멈추고 알린다 (고지 일부가 빠진 채 전달되는 것을 막는다)
+        synthDirty = true;
+        resetPlayback(true);
+        setVoiceNotice(true, 'error');
+      };
       return u;
     });
-    // 큐에 순차 적재 — 엔진이 한 조각씩 이어서 재생하므로 onend에 의존하지 않는다
-    utteranceQueue.forEach(u => window.speechSynthesis.speak(u));
-  }, 60);
+    // 큐에 순차 적재 — 엔진이 한 조각씩 이어서 재생한다
+    utteranceQueue.forEach(u => synth.speak(u));
+    // 엔진이 발화를 무시하거나 끝 신호를 보내지 않으면 '재생 중' 표시가 남는다 — 한동안 신호가 없으면 표시만 푼다.
+    // (말하는 중인데 상태를 잘못 알리는 기기가 있을 수 있어 소리는 끊지 않는다)
+    watchTimer = setInterval(() => {
+      if (gen !== playGen) return;
+      if (synth.speaking || synth.pending) { beat = Date.now(); return; }
+      if (Date.now() - beat > 2500) { synthDirty = true; resetPlayback(false); }
+    }, 1000);
+  };
+  // cancel() 직후 곧바로 speak()하면 무시되는 기기가 있어, 비운 경우에만 잠시 뒤에 적재한다
+  if (busy) speakTimer = setTimeout(start, 60); else start();
 }
 
 function stopAudio() {
-  playGen++;   // 진행 중이던 재생의 늦은 콜백 무효화
-  if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
-  utteranceQueue = [];
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  setPlaying(false);
+  voiceRetry = 0;
+  resetPlayback(true);
 }
 
 document.getElementById('playBtn').addEventListener('click', playAudio);
@@ -1658,18 +1783,26 @@ window.addEventListener('beforeunload', stopAudio);
 // ===== 전체화면 보기 — 외국어 멘트만 크게, 화면 꺼짐 방지 =====
 const showOverlay = document.getElementById('showOverlay');
 let wakeLock = null;
+let wakeWant = false;   // 지금 화면을 켜 두어야 하는가
+let wakeSeq = 0;        // 요청 번호 — 기다리는 사이 닫혔거나 다시 요청된 것을 가려낸다
 
 async function requestWakeLock() {
+  wakeWant = true;
+  if (!('wakeLock' in navigator) || wakeLock) return;
+  const seq = ++wakeSeq;
   try {
-    if ('wakeLock' in navigator && !wakeLock) {
-      wakeLock = await navigator.wakeLock.request('screen');
-      wakeLock.addEventListener('release', () => { wakeLock = null; });
-    }
-  } catch (e) { wakeLock = null; }   // 미지원·저전력 모드 등 — 기능만 생략
+    const lock = await navigator.wakeLock.request('screen');
+    if (!wakeWant || seq !== wakeSeq) { try { lock.release(); } catch (e) {} return; }
+    wakeLock = lock;
+    lock.addEventListener('release', () => { if (wakeLock === lock) wakeLock = null; });   // 지금 잠금일 때만 지운다
+  } catch (e) { /* 미지원·저전력 모드 등 — 기능만 생략 */ }
 }
 function releaseWakeLock() {
-  try { if (wakeLock) wakeLock.release(); } catch (e) {}
+  wakeWant = false;
+  wakeSeq++;
+  const lock = wakeLock;
   wakeLock = null;
+  try { if (lock) lock.release(); } catch (e) {}
 }
 
 // 아래 계속 표시 — 본문이 넘치고 아직 끝까지 내리지 않았을 때만 보인다.
@@ -1691,13 +1824,16 @@ function fitShowFont() {
   const cs = getComputedStyle(body);
   const avail = body.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
   if (avail <= 0) return;
-  let lo = 20, hi = 72;
-  while (hi - lo > 1) {
-    const mid = (lo + hi) >> 1;
-    el.style.fontSize = mid + 'px';
-    if (el.scrollHeight <= avail) lo = mid; else hi = mid;
+  el.style.fontSize = '72px';
+  if (el.scrollHeight > avail) {
+    let lo = 20, hi = 72;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      el.style.fontSize = mid + 'px';
+      if (el.scrollHeight <= avail) lo = mid; else hi = mid;
+    }
+    el.style.fontSize = lo + 'px';
   }
-  el.style.fontSize = lo + 'px';
   updateShowMore();
 }
 
@@ -1709,6 +1845,11 @@ function renderShow() {
   el.textContent = currentMsg.item[currentLang] || currentMsg.item.en;
   // 여행객이 보는 화면이므로 한국어 멘트 이름은 싣지 않고 번호만 둔다
   document.getElementById('showNum').textContent = `${currentMsg.gi}.${currentMsg.ii}`;
+  // 사용 조건은 위원이 놓치면 안 되므로 전체화면에도 둔다 (멘트 이름이 아니라 조건만)
+  const tag = document.getElementById('showTag');
+  const c = condOf(currentMsg.item);
+  tag.hidden = !c;
+  tag.textContent = c ? COND_TEXT[c] : '';
   document.getElementById('showBody').scrollTop = 0;
   fitShowFont();
 }
@@ -1720,14 +1861,26 @@ function pushShowState() {
   try { history.pushState({ showMode: true }, ''); } catch (e) {}
 }
 
-function openShow() {
+// 전체화면이 떠 있는 동안 뒤 화면은 키보드·낭독기로도 닿지 않게 한다
+function setBackgroundInert(on) {
+  ['.topbar', 'main', '.footer'].forEach(sel => {
+    const e = document.querySelector(sel);
+    if (!e) return;
+    e.inert = on;
+    if (on) e.setAttribute('aria-hidden', 'true'); else e.removeAttribute('aria-hidden');
+  });
+}
+
+function openShow(fromHistory) {
   if (!currentMsg || !showOverlay.hidden) return;
   showOverlay.hidden = false;
+  setBackgroundInert(true);
   renderShow();
   document.documentElement.classList.add('show-open');
   // 안드로이드 뒤로가기로 앱을 벗어나지 않고 전체화면만 닫히도록 기록 한 칸 추가.
   // 직전 Close의 뒤로가기가 아직 처리 중이면 지금 추가한 기록이 그 뒤로가기에 밀려나므로, 끝난 뒤에 추가한다.
-  if (pendingPop) pushAfterPop = true; else pushShowState();
+  // (앞으로 가기로 다시 열린 경우에는 이미 그 기록 위에 있으므로 추가하지 않는다)
+  if (!fromHistory) { if (pendingPop) pushAfterPop = true; else pushShowState(); }
   requestWakeLock();
   document.getElementById('showCloseBtn').focus();
 }
@@ -1735,6 +1888,7 @@ function openShow() {
 function closeShow(viaPop) {
   if (showOverlay.hidden) return;
   showOverlay.hidden = true;
+  setBackgroundInert(false);
   document.documentElement.classList.remove('show-open');
   releaseWakeLock();
   if (!viaPop && history.state && history.state.showMode) {
@@ -1745,25 +1899,39 @@ function closeShow(viaPop) {
   if (b) b.focus();
 }
 
-document.getElementById('showBtn').addEventListener('click', openShow);
+// inert를 모르는 브라우저에서도 Tab이 전체화면 안에서만 돌게 한다
+showOverlay.addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const f = Array.from(showOverlay.querySelectorAll('button, [tabindex="0"]')).filter(x => !x.disabled && x.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+
+document.getElementById('showBtn').addEventListener('click', () => openShow(false));
 document.getElementById('showCloseBtn').addEventListener('click', () => closeShow(false));
 document.getElementById('showPlayBtn').addEventListener('click', playAudio);
 document.getElementById('showStopBtn').addEventListener('click', stopAudio);
 document.getElementById('showBody').addEventListener('scroll', updateShowMore, { passive: true });
 document.getElementById('showMore').addEventListener('click', () => {
   // 한 화면 아래로 즉시 이동 (모션을 두지 않으므로 부드러운 스크롤 없음). 읽던 줄이 이어지도록 조금 겹친다
+  // 띠가 가린 높이는 빼고, 읽던 줄이 이어지도록 한 줄 겹친다
   const body = document.getElementById('showBody');
-  body.scrollTop += Math.round(body.clientHeight * 0.8);
+  const lh = parseFloat(getComputedStyle(document.getElementById('showText')).lineHeight) || 30;
+  const band = document.getElementById('showMore').offsetHeight || 44;
+  body.scrollTop += Math.round(Math.max(lh, body.clientHeight - band - lh));
   updateShowMore();
 });
-window.addEventListener('popstate', () => {
+window.addEventListener('popstate', e => {
   // Close 버튼이 유발한 뒤로가기는 무시하고, 그 사이 다시 열렸으면 이제 기록을 추가
   if (pendingPop) {
     pendingPop = false;
     if (pushAfterPop) { pushAfterPop = false; if (!showOverlay.hidden) pushShowState(); }
     return;
   }
-  closeShow(true);
+  // 기록이 가리키는 상태에 화면을 맞춘다 — 뒤로 가면 닫히고, 앞으로 가면 다시 열린다
+  if (e.state && e.state.showMode) openShow(true); else closeShow(true);
 });
 window.addEventListener('resize', fitShowFont);
 
@@ -1788,9 +1956,19 @@ buildGreetings();
 updateMsgNav();
 
 // 오프라인 실행 — 서비스 워커가 앱 파일을 기기에 보관한다 (https로 배포된 경우에만 등록).
-// 온라인일 때는 항상 서버의 최신본을 먼저 받으므로 배포 갱신이 늦게 반영되지 않는다.
+// 온라인일 때는 서버에 새 판이 있는지 매번 확인하므로 배포 갱신이 늦게 반영되지 않는다.
+// 한 번 열어 봤더라도 보관이 끝나기 전에 닫으면 오프라인으로는 열리지 않는다 — 준비가 끝났는지 화면 맨 아래에 표시한다.
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+  window.addEventListener('load', () => {
+    const st = document.getElementById('offlineState');
+    const say = t => { if (st) st.textContent = ' · ' + t; };
+    say('오프라인 준비 중');
+    navigator.serviceWorker.register('sw.js').catch(() => say('오프라인 사용 불가'));
+    navigator.serviceWorker.ready
+      .then(() => caches.match(new URL('index.html', location.href).href))
+      .then(hit => say(hit ? '오프라인 준비됨' : '오프라인 준비 중'))
+      .catch(() => {});
+  });
 }
 </script>
 
