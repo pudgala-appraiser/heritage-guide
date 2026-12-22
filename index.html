@@ -137,7 +137,7 @@ body.heritage {
 /* ── 배치 ── */
 .container {
   max-width: 1500px; margin: 0 auto; padding: 28px max(20px, var(--safe-r)) 32px max(20px, var(--safe-l));
-  display: grid; grid-template-columns: minmax(380px, 42%) 1fr; gap: 40px;
+  display: grid; grid-template-columns: minmax(380px, 42%) minmax(0, 1fr); gap: 40px;   /* 목록 칸은 좁은 창에서 화면 안으로 줄어든다 */
 }
 
 /* ── 표시 영역 — 상자 없이 흰 바탕 위에 그대로 ── */
@@ -290,6 +290,7 @@ html.show-open, html.show-open body { overflow: hidden; }
   display: flex; align-items: baseline; gap: 10px; word-break: keep-all;
 }
 .msg-btn:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.msg-btn > span:last-child { min-width: 0; overflow-wrap: anywhere; }   /* 칸보다 긴 낱말만 나눈다 */
 .msg-num { font-weight: 500; color: var(--ink); flex-shrink: 0; min-width: 2.4em; font-variant-numeric: tabular-nums; }
 /* 고른 멘트 — 그 벌의 색으로 밑칠 */
 .msg-btn.active { background: var(--plane); color: var(--on-plane); font-weight: 500; text-decoration: none; }
@@ -340,6 +341,9 @@ html.show-open, html.show-open body { overflow: hidden; }
   .greet-btn { min-height: 76px; padding-top: 8px; padding-bottom: 8px; }
   .greet-word { font-size: 34px; }
 }
+
+/* 폭이 좁은 PC 창·태블릿 가로 — 두 칸 인사말에서 가장 긴 こんにちは가 잘리지 않게 줄인다 (낮은 화면 규칙보다 뒤에 둔다) */
+@media (min-width: 881px) and (max-width: 1120px) { .greet-word { font-size: 32px; } }
 
 /* 터치 기기 — 누른 뒤 남는 hover 표시를 없앤다 */
 @media (hover: none) {
@@ -467,7 +471,7 @@ html.show-open, html.show-open body { overflow: hidden; }
 <script>
 // ────────────────────────────────────────────────
 //  ▼ 배포할 때마다 이 한 줄만 바꾸세요. 화면 맨 아래에 그대로 표시됩니다.
-const APP_VERSION = 'v5.2 · 2026-12-22';
+const APP_VERSION = 'v5.2.1 · 2026-12-22';
 // ────────────────────────────────────────────────
 (function () {
   const v = document.getElementById('appVersion');
